@@ -35,6 +35,22 @@ export default defineNuxtConfig({
         { charset: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" }
       ],
+      script: [
+        {
+          // Boulevard 预约浮层（Step 1：先加载代码）。Step 2 要等上线当天才做：
+          // 把各处 Book Now 链接改成 #book-now，现在不要改
+          key: "boulevard-booking",
+          innerHTML: `(function (a) {
+  var b = { businessId: 'f8d69b05-3419-4898-85c5-1ebd11c69344' };
+  var c = a.createElement('script');
+  var d = a.querySelector('script');
+  c.src = 'https://static.joinboulevard.com/injector.min.js';
+  c.async = true;
+  c.onload = function () { blvd.init(b); };
+  d.parentNode.insertBefore(c, d);
+})(document);`
+        }
+      ],
       link: [
         { rel: "preconnect", href: "https://fonts.googleapis.com" },
         { rel: "preconnect", href: "https://fonts.gstatic.com", crossorigin: "" },
