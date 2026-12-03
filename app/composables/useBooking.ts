@@ -11,11 +11,23 @@ export interface BookRequest {
   slug?: string | null;
 }
 
+/**
+ * 上线开关：true = 全站 Book 按钮打开 Boulevard 预约浮层（脚本在 nuxt.config.ts 的 head 里加载）；
+ * false = 沿用站内的预约抽屉（收集线索）。Boulevard 脚本没加载好时也会退回抽屉，不会点了没反应。
+ * CMS-TODO(booking): 预选项目（preset/text）目前传不进 Boulevard，只打开浮层；需要时再对接。
+ */
+const BOULEVARD_LIVE = true;
+
 export function useBooking() {
   const state = useState<{ open: boolean; request: BookRequest; nonce: number }>("booking", () => ({ open: false, request: {}, nonce: 0 }));
   return {
     state,
     open(request: BookRequest = {}) {
+      const blvd = import.meta.client ? (window as unknown as { blvd?: { openBookingWidget?: () => unknown } }).blvd : undefined;
+      if (BOULEVARD_LIVE && typeof blvd?.openBookingWidget === "function") {
+        blvd.openBookingWidget();
+        return;
+      }
       state.value = { open: true, request, nonce: state.value.nonce + 1 };
     },
     close() {
