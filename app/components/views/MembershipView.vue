@@ -129,6 +129,7 @@
 
 <script setup lang="ts">
 import "~/assets/css/pages/membership.css";
+import "~/assets/css/pages/membership.extra.css";
 
 const props = defineProps<{ ctx: Awaited<ReturnType<typeof usePageContent>> }>();
 const { c, ch, img, alt, focus, raw, list, on } = props.ctx;

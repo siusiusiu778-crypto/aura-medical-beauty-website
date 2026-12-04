@@ -1,0 +1,11 @@
+/* Membership 页补充样式（原型里没有的部分） */
+
+/* "What's included" 只有 2 张卡片时（去掉 Wellness Credits 以后）：桌面宽度下居中，宽度和原来 3 列时的单张一致，
+   不再把右边空一列。卡片是 3 张时不匹配，保持原样 */
+@media (min-width: 861px) {
+  .pg-membership .inc3:has(> article:nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: calc((100% - 2 * clamp(28px, 4vw, 64px)) / 3 * 2 + clamp(28px, 4vw, 64px));
+    margin-inline: auto;
+  }
+}

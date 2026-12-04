@@ -57,3 +57,20 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* "What makes us different" 现在是 5 条（原来 6 条）：桌面宽度下最后一行两条居中，不留右下空位。
+   用 6 列网格让每条占 2 列，宽度和原来的 3 列完全一样；条数是 6 时这两条规则匹配不到，仍是 3 x 2 */
+@media (min-width: 901px) {
+  .pg-about .std {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .pg-about .std li {
+    grid-column: span 2;
+  }
+  .pg-about .std li:nth-child(4):nth-last-child(2) {
+    grid-column: 2 / span 2;
+  }
+  .pg-about .std li:nth-child(5):last-child {
+    grid-column: 4 / span 2;
+  }
+}
