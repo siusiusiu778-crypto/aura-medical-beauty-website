@@ -37,10 +37,14 @@ export function useApi() {
   if (serverBase && config.apiHostHeader) headers.host = String(config.apiHostHeader);
 
   return async function api<T>(path: string, options: ApiOptions = {}): Promise<T> {
+    const isRead = (options.method ?? "GET") === "GET";
+    // CMS-TODO(content-patch): 已下线的治疗（NAD+、EXOMIND™）直接当作不存在；CMS 里处理完后删掉，见 app/utils/contentPatch.ts
+    if (isRead && isHiddenPath(path)) throw new ApiError("Not found", 404, "not_found");
     try {
       const response = await $fetch<Envelope<T>>(`${base}${path}`, { timeout: 10000, ...options, headers: { ...headers, ...options.headers } });
       if (response?.status !== "success") throw new ApiError(response?.message || "Request failed", 502, response?.error_key || "");
-      return response.data;
+      // CMS-TODO(content-patch): 读取到的内容统一过一遍临时补丁；CMS 里处理完后删掉，见 app/utils/contentPatch.ts
+      return (isRead ? patchResponse(path, response.data) : response.data) as T;
     } catch (error) {
       if (error instanceof ApiError) throw error;
       const failure = error as { statusCode?: number; status?: number; data?: Partial<Envelope<unknown>>; message?: string };
