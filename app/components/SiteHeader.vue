@@ -159,7 +159,8 @@ const current = computed(() => {
   const path = route.path;
   const treatment = /^\/treatments\/([^/]+)/.exec(path)?.[1];
   if (treatment) return categories.value.find(cat => cat.groups.some(group => group.treatments.some(t => t.slug === treatment)))?.key ?? "";
-  const pageKey = path.startsWith("/journal") ? "about" : Object.entries(PAGE_PATHS).find(([, value]) => value !== "/" && path === value)?.[0];
+  // Journal 和 Facial Blueprint 都归在 About 下面：这两类页面里 About 高亮
+  const pageKey = path.startsWith("/journal") || path === "/facial-blueprint" ? "about" : Object.entries(PAGE_PATHS).find(([, value]) => value !== "/" && path === value)?.[0];
   return categories.value.find(cat => cat.link?.type === "page" && cat.link.target === pageKey)?.key ?? "";
 });
 

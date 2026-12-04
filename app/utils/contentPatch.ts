@@ -9,6 +9,7 @@
  *   3. Membership 里的 Wellness Credits
  *   4. 目标页 "Body & Wellness" 改名 "Body"
  *   5. Sculptra®、RADIESSE® 单独成导航分组 "Collagen Stimulators"
+ *   6. Facial Blueprint 并进 About 页：导航里不再单列，入口是 About 页的横幅（页面本身 /facial-blueprint 仍可访问）
  * 对应的 CMS 修改清单见仓库外的《AURA网站CMS修改清单》。
  *
  * 约定（让它将来不碍事）：
@@ -86,7 +87,8 @@ export function patchResponse(path: string, data: unknown): unknown {
 
 function patchNav(data: Obj): Obj {
   if (!Array.isArray(data.categories)) return data;
-  data.categories = data.categories.filter((cat: Obj) => cat.key !== "wellness");
+  // wellness：整个分类不要了；blueprint：Facial Blueprint 并进 About 页，导航里不再单列（入口是 About 页的横幅）
+  data.categories = data.categories.filter((cat: Obj) => cat.key !== "wellness" && cat.key !== "blueprint");
   for (const cat of data.categories as Obj[]) {
     if (!Array.isArray(cat.groups)) continue;
     for (const group of cat.groups as Obj[]) {
