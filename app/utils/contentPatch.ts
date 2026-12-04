@@ -10,6 +10,8 @@
  *   4. 目标页 "Body & Wellness" 改名 "Body"
  *   5. Sculptra®、RADIESSE® 单独成导航分组 "Collagen Stimulators"
  *   6. Facial Blueprint 并进 About 页：导航里不再单列，入口是 About 页的横幅（页面本身 /facial-blueprint 仍可访问）
+ *   7. 营业时间：周二、五、六 11am–7pm，注射日只有周二 11am–7pm（页脚和 Membership 的 Talk to us 弹窗）
+ *   8. Membership 的 Talk to us 弹窗里的电话、邮箱（同页脚）
  * 对应的 CMS 修改清单见仓库外的《AURA网站CMS修改清单》。
  *
  * 约定（让它将来不碍事）：
@@ -186,6 +188,14 @@ function patchSite(data: Obj) {
     fillContact(contact.phone, "(646) 593-1785", "tel:+16465931785");
     fillContact(contact.email, "admin@aurainstitute.com", "mailto:admin@aurainstitute.com");
   }
+  // 营业时间：只在 CMS 里还是原来的三行时才替换
+  const hours = dig(data, "content.footer.hours");
+  if (isObj(hours) && Array.isArray(hours.lines) && hours.lines[0]?.en === "Monday – Friday · 9 am – 8 pm") {
+    hours.lines = [
+      { en: "Tuesday, Friday, Saturday · 11 am – 7 pm", zh: "" },
+      { en: "Injection day: Tuesday only · 11 am – 7 pm", zh: "" }
+    ];
+  }
   const menu = dig(data, "content.booking.menu");
   if (Array.isArray(menu)) {
     for (const entry of menu) {
@@ -238,6 +248,10 @@ function patchMembership(data: Obj) {
     "A facial every month, a seasonal BBL™ or Rejuran® treatment every quarter, and Wellness Credits toward NAD+.",
     "A facial every month and a seasonal BBL™ or Rejuran® treatment every quarter."
   );
+  // "Talk to us" 弹窗：电话、邮箱、营业时间（CMS 里还是原样时才替换）
+  swapEn(data, "content.talkDialog.rows.0.html", "<a href=\"tel:+1212\">(212) [XXX-XXXX]</a>", '<a href="tel:+16465931785">(646) 593-1785</a>');
+  swapEn(data, "content.talkDialog.rows.1.html", "<a href=\"mailto:hello@aurainstitute.com\">hello@[aurainstitute].com</a>", '<a href="mailto:admin@aurainstitute.com">admin@aurainstitute.com</a>');
+  swapEn(data, "content.talkDialog.rows.3.html", "Mon – Fri · 9 am – 8 pm<br>Sat · 10 am – 6 pm", "Tue, Fri, Sat · 11 am – 7 pm<br>Injection day: Tue only · 11 am – 7 pm");
   dropWhere(data, "content.hero.chips", item => item?.en === "Wellness Credits");
   swapEn(
     data,
