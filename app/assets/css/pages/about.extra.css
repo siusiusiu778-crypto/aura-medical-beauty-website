@@ -1,0 +1,59 @@
+/* About 页补充样式（原型里没有的部分）：Facial Blueprint 横幅。整块是一个链接，点击进入完整的 Facial Blueprint 页 */
+
+.pg-about .bpbanner {
+  padding-block: clamp(40px, 5vw, 72px);
+}
+.pg-about .bpcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: clamp(16px, 2.4vw, 32px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 0.4s;
+}
+.pg-about .bpcard:hover {
+  border-color: var(--clay);
+}
+.pg-about .bpimg {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  background: var(--line);
+}
+.pg-about .bpimg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pg-about .bptx {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  padding: clamp(4px, 1vw, 12px) clamp(8px, 2vw, 32px);
+}
+.pg-about .bptx .h2 {
+  margin-top: 0;
+  font-size: clamp(32px, 3.4vw, 48px);
+}
+.pg-about .bptx .copy {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 15.5px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+.pg-about .bpcard:hover .tlink {
+  color: var(--clay);
+}
+@media (max-width: 860px) {
+  .pg-about .bpcard {
+    grid-template-columns: 1fr;
+  }
+}

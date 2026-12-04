@@ -93,6 +93,23 @@
       </div>
     </section>
 
+    <!-- CMS-TODO(about.blueprint): Facial Blueprint 横幅（眉标、标题、说明、按钮文字、图片）。整块链接到 /facial-blueprint，需要时再迁进 CMS -->
+    <section id="blueprint" class="bpbanner">
+      <div class="wrap">
+        <NuxtLink class="bpcard" to="/facial-blueprint">
+          <figure class="bpimg rv-img">
+            <img src="~/assets/img/about/facial-blueprint-banner.jpg" alt="A woman’s face with fine dotted lines measuring the width of her eyes, nose and mouth" loading="lazy" />
+          </figure>
+          <div class="bptx">
+            <p class="eyebrow cl rv">Facial Blueprint</p>
+            <h2 class="h2 rv" style="--d: 0.08s">Designed around <em>your proportions</em></h2>
+            <p class="copy rv" style="--d: 0.16s">We map your face first: the thirds, the fifths, your profile, your lips and your contour. Then we design one plan for your whole face.</p>
+            <span class="tlink rv" style="--d: 0.24s">Explore the Facial Blueprint →</span>
+          </div>
+        </NuxtLink>
+      </div>
+    </section>
+
     <section v-if="on('closing')" id="book" class="closing">
       <img :src="img('closing.image')" alt="" aria-hidden="true" :style="{ objectPosition: focus('closing.image') }" />
       <div class="wrap cgrid">
@@ -108,6 +125,7 @@
 
 <script setup lang="ts">
 import "~/assets/css/pages/about.css";
+import "~/assets/css/pages/about.extra.css";
 
 const props = defineProps<{ ctx: Awaited<ReturnType<typeof usePageContent>> }>();
 const { c, ch, img, alt, focus, raw, list, on } = props.ctx;
