@@ -4,6 +4,7 @@
     <NuxtPage :page-key="pageKey" />
     <SiteFooter />
     <button v-if="on('floatBook') && c('floatBook.label')" type="button" class="floatbook" @click="book.open()">{{ c("floatBook.label") }}</button>
+    <BookCart />
     <BookDrawer />
     <BackToTop />
   </div>

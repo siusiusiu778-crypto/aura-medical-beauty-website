@@ -32,7 +32,8 @@ export function useBookBox(options: () => string[], consultFallback: () => strin
   function proceed() {
     const text = options()[picked.value < 0 ? 0 : picked.value] ?? "";
     const consult = !text || /^complimentary consultation$/i.test(text);
-    book.open({ text: consult ? consultFallback() : text, slug: consult ? null : slug() });
+    // 访客明确选过项目才放进预约购物车；什么都没选就直接去预约系统
+    book.open({ text: consult ? consultFallback() : text, slug: consult ? null : slug(), addToCart: picked.value >= 0 });
   }
   onMounted(() => {
     const onClick = (event: MouseEvent) => {

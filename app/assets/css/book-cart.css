@@ -1,0 +1,319 @@
+/* 预约购物车弹窗，和 Boulevard 预约浮层的外框样式（全站通用，不放在某个页面作用域里）。
+   颜色和官网其他页面一致：shell / cocoa / clay。 */
+
+/* ---------------------------------------------------------------- 购物车弹窗 */
+
+.bkc,
+.bkc-scrim {
+  --bk-bg: #f8f0eb;
+  --bk-card: #fbf4eb;
+  --bk-surface: #f1e3db;
+  --bk-line: #e3cfc4;
+  --bk-fg: #2f221d;
+  --bk-ink: #5b4840;
+  --bk-muted: #9d857b;
+  --bk-clay: #b07e6b;
+}
+
+.bkc-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(47, 34, 29, 0.58);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+}
+.bkc-scrim.on {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.bkc {
+  position: fixed;
+  z-index: 2001;
+  top: 50%;
+  left: 50%;
+  width: min(520px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  max-height: calc(100dvh - 48px);
+  overflow-y: auto;
+  padding: clamp(28px, 4vw, 40px);
+  box-sizing: border-box;
+  background: var(--bk-card);
+  border: 1px solid var(--bk-line);
+  border-radius: 14px;
+  box-shadow: 0 30px 80px rgba(47, 34, 29, 0.35);
+  color: var(--bk-fg);
+  font-family: "Hanken Grotesk", "Instrument Sans", system-ui, sans-serif;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -47%) scale(0.985);
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.45s;
+}
+.bkc.on {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%) scale(1);
+  transition-delay: 0s;
+}
+
+.bkc *,
+.bkc *::before,
+.bkc *::after {
+  box-sizing: border-box;
+}
+
+.bkc-x {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--bk-ink);
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bkc-x:hover {
+  color: var(--bk-clay);
+}
+
+.bkc-eyebrow {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--bk-clay);
+}
+.bkc-title {
+  margin: 12px 0 0;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(32px, 5vw, 42px);
+  line-height: 1.05;
+}
+.bkc-title em {
+  font-style: italic;
+  color: var(--bk-clay);
+}
+.bkc-lead {
+  margin: 14px 0 0;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--bk-ink);
+}
+
+.bkc-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  border-bottom: 1px solid var(--bk-line);
+}
+.bkc-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 1px solid var(--bk-line);
+}
+.bkc-list label {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  cursor: pointer;
+}
+.bkc-list input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.bkc-box {
+  flex: none;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--bk-ink);
+  border-radius: 3px;
+  background: transparent;
+  transition: background 0.2s, border-color 0.2s;
+}
+.bkc-list input:checked + .bkc-box {
+  background: var(--bk-fg);
+  border-color: var(--bk-fg);
+}
+.bkc-list input:checked + .bkc-box::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 1px;
+  width: 5px;
+  height: 10px;
+  border: solid var(--bk-card);
+  border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg);
+}
+.bkc-list input:focus-visible + .bkc-box {
+  outline: 2px solid var(--bk-fg);
+  outline-offset: 3px;
+}
+.bkc-name {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--bk-fg);
+}
+.bkc-list li.off .bkc-name {
+  color: var(--bk-muted);
+  text-decoration: line-through;
+}
+.bkc-rm {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--bk-muted);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+.bkc-rm:hover {
+  color: var(--bk-clay);
+}
+.bkc-empty {
+  margin: 24px 0 0;
+  padding: 18px 0;
+  border-top: 1px solid var(--bk-line);
+  border-bottom: 1px solid var(--bk-line);
+  font-size: 14.5px;
+  color: var(--bk-muted);
+}
+
+.bkc-actions {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  margin-top: 28px;
+}
+.bkc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 30px;
+  border: 1px solid var(--bk-fg);
+  background: var(--bk-fg);
+  color: var(--bk-card);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.bkc-btn:hover {
+  background: var(--bk-clay);
+  border-color: var(--bk-clay);
+}
+.bkc-btn:focus-visible,
+.bkc-link:focus-visible,
+.bkc-x:focus-visible,
+.bkc-rm:focus-visible {
+  outline: 2px solid var(--bk-fg);
+  outline-offset: 3px;
+}
+.bkc-link {
+  padding: 0 0 5px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: var(--bk-fg);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.bkc-link:hover {
+  color: var(--bk-clay);
+}
+.bkc-clear {
+  color: var(--bk-muted);
+}
+
+html.bkc-lock {
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .bkc {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: 90dvh;
+    border-radius: 18px 18px 0 0;
+    transform: translateY(24px);
+  }
+  .bkc.on {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bkc,
+  .bkc-scrim {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- Boulevard 预约浮层的外框
+   浮层是 Boulevard 的 iframe（joinblvd.com），里面的颜色、文字、选项（比如 Gift Card）改不了，
+   要在 Boulevard 后台里设置；这里只改外框：放到页面正中间，遮罩换成官网的可可色，圆角和阴影。 */
+
+.blvd-backdrop {
+  background-color: rgba(47, 34, 29, 0.58) !important;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+iframe.blvd-booking-widget {
+  top: 50% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: min(540px, calc(100vw - 32px)) !important;
+  max-width: none !important;
+  height: min(780px, calc(100vh - 48px)) !important;
+  height: min(780px, calc(100dvh - 48px)) !important;
+  border-radius: 14px;
+  box-shadow: 0 30px 80px rgba(47, 34, 29, 0.38);
+  background-color: #f8f0eb !important;
+  opacity: 0;
+  transform: translate(-50%, -47%) scale(0.985) !important;
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+iframe.blvd-booking-widget.open {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1) !important;
+}
+@media (max-width: 600px) {
+  iframe.blvd-booking-widget {
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    border-radius: 0;
+  }
+}
