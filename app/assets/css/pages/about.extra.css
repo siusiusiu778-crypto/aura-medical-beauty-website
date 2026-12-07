@@ -67,9 +67,12 @@
   column-gap: 0;
   row-gap: 0;
   margin-top: clamp(44px, 5vw, 72px);
-  align-items: start;
 }
+/* 每条占 3 行（编号、标题、正文），用 subgrid 共用外层的行：
+   有的标题一行、有的两行，正文仍然从同一条水平线开始；竖线也一样长 */
 .pg-about .std4 li {
+  grid-row: span 3;
+  grid-template-rows: subgrid;
   position: relative;
   border-top: 0;
   padding: 6px clamp(16px, 1.8vw, 30px) 8px;
