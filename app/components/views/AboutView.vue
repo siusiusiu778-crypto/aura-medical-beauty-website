@@ -36,12 +36,13 @@
 
     <section v-if="on('standards')" id="standards" class="alt">
       <div class="wrap">
+        <!-- 标题居中；5 条排成 5 列，列之间用竖线分隔 -->
         <div class="ctr">
           <p class="eyebrow cl rv">{{ c("standards.eyebrow") }}</p>
           <h2 class="h2 rv" style="--d: 0.08s" v-html="ch('standards.title')" />
         </div>
-        <ol class="std">
-          <li v-for="i in list('standards.items')" :key="i" class="rv" :style="{ '--d': `${(i % 3) * 0.08}s` }">
+        <ol class="std std4">
+          <li v-for="i in list('standards.items')" :key="i" class="rv" :style="{ '--d': `${0.05 + i * 0.07}s` }">
             <span class="n">{{ String(i + 1).padStart(2, "0") }}</span>
             <h3>{{ c(`standards.items.${i}.title`) }}</h3>
             <p>{{ c(`standards.items.${i}.text`) }}</p>
@@ -130,5 +131,6 @@ import "~/assets/css/pages/about.extra.css";
 const props = defineProps<{ ctx: Awaited<ReturnType<typeof usePageContent>> }>();
 const { c, ch, img, alt, focus, raw, list, on } = props.ctx;
 const book = useBooking();
+
 useReveal({ selector: ".rv,.rv-img,.ahero h1", threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
 </script>

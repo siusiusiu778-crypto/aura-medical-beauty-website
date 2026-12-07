@@ -9,3 +9,10 @@
     margin-inline: auto;
   }
 }
+
+/* 会员价格：仍用标题 "AURA" 的 Cormorant Garamond，但这款字默认是旧式数字（9 会下沉、高低不齐），
+   改用它的等高数字（lining-nums），数字和大写字母一样齐高，价格读起来更清楚 */
+.pg-membership .pricetag b {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}

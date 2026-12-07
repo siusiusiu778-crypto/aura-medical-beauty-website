@@ -91,3 +91,9 @@
     margin-top: 36px;
   }
 }
+
+/* 返回顶部按钮：首页的 .pg-home button { color: inherit } 优先级高于 chrome.css 里的 .totop，
+   箭头被染成了正文深色；这里改回和其他页面一致的白色 */
+.pg-home .totop {
+  color: #fbf4ef;
+}

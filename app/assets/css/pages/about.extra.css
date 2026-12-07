@@ -58,19 +58,127 @@
   }
 }
 
-/* "What makes us different" 现在是 5 条（原来 6 条）：桌面宽度下最后一行两条居中，不留右下空位。
-   用 6 列网格让每条占 2 列，宽度和原来的 3 列完全一样；条数是 6 时这两条规则匹配不到，仍是 3 x 2 */
-@media (min-width: 901px) {
-  .pg-about .std {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+/* "What makes us different"：标题居中；5 条排成一行 5 列，列之间一条竖线分隔，不配图。
+   下滑出现时：竖线从上往下画出 → 编号、标题、说明依次浮现；
+   各列按 --d 依次延后，所以整体是从左到右一列接一列出现 */
+.pg-about .std4 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  column-gap: 0;
+  row-gap: 0;
+  margin-top: clamp(44px, 5vw, 72px);
+}
+/* 每条占 3 行（编号、标题、正文），用 subgrid 共用外层的行：
+   有的标题一行、有的两行，正文仍然从同一条水平线开始；竖线也一样长 */
+.pg-about .std4 li {
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  position: relative;
+  border-top: 0;
+  padding: 6px clamp(16px, 1.8vw, 30px) 8px;
+  gap: 10px;
+}
+.pg-about .std4 li:first-child {
+  padding-left: 0;
+}
+.pg-about .std4 li:last-child {
+  padding-right: 0;
+}
+/* 列之间的竖线 */
+.pg-about .std4 li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+  transform-origin: top;
+}
+.pg-about .std4 li:first-child::before {
+  display: none;
+}
+.pg-about .std4 h3 {
+  margin-top: 6px;
+  font-size: clamp(20px, 1.7vw, 25px);
+}
+.pg-about .std4 p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* 动效：li 本身不整体上移（否则竖线也跟着飘），改由线和内容各自出现 */
+.pg-about .std4 li.rv {
+  opacity: 1;
+  transform: none;
+}
+.pg-about .std4 li.rv::before {
+  transform: scaleY(0);
+  transition: transform 0.8s var(--ease) var(--d, 0s);
+}
+.pg-about .std4 li.rv > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.55s var(--ease),
+    transform 0.65s var(--ease);
+}
+.pg-about .std4 li.rv .n {
+  transition-delay: calc(var(--d, 0s) + 0.12s);
+}
+.pg-about .std4 li.rv h3 {
+  transition-delay: calc(var(--d, 0s) + 0.18s);
+}
+.pg-about .std4 li.rv p {
+  transition-delay: calc(var(--d, 0s) + 0.24s);
+}
+.pg-about .std4 li.rv.in::before,
+.pg-about .std4 li.rv.in > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* 平板：两列，去掉错位；竖线改成每条上方的细线（从左往右画出） */
+@media (max-width: 900px) {
+  .pg-about .std4 {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(20px, 4vw, 36px);
+    row-gap: 36px;
   }
-  .pg-about .std li {
-    grid-column: span 2;
+  .pg-about .std4 li,
+  .pg-about .std4 li:first-child,
+  .pg-about .std4 li:last-child {
+    padding: 22px 0 0;
   }
-  .pg-about .std li:nth-child(4):nth-last-child(2) {
-    grid-column: 2 / span 2;
+  .pg-about .std4 li::before,
+  .pg-about .std4 li:first-child::before {
+    display: block;
+    top: 0;
+    bottom: auto;
+    width: 100%;
+    height: 1px;
+    transform-origin: left;
   }
-  .pg-about .std li:nth-child(5):last-child {
-    grid-column: 4 / span 2;
+  .pg-about .std4 li.rv::before {
+    transform: scaleX(0);
+  }
+}
+/* 手机：一列。每条各自滚进屏幕才出现，不需要再按列序延后 */
+@media (max-width: 560px) {
+  .pg-about .std4 {
+    grid-template-columns: 1fr;
+    row-gap: 28px;
+  }
+  .pg-about .std4 li {
+    --d: 0s !important;
+  }
+}
+/* 用户关闭动效时直接显示 */
+@media (prefers-reduced-motion: reduce) {
+  .pg-about .std4 li.rv::before,
+  .pg-about .std4 li.rv > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
