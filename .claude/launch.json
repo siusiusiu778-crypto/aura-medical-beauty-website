@@ -5,6 +5,12 @@
       "name": "aura-site",
       "url": "http://localhost:8080",
       "port": 8080
+    },
+    {
+      "name": "aura-nuxt",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "export PATH=$HOME/.local/node/bin:$PATH COREPACK_ENABLE_DOWNLOAD_PROMPT=0; corepack pnpm dev:mock --port 3100"],
+      "port": 3100
     }
   ]
 }
