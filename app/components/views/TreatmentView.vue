@@ -69,14 +69,29 @@
           <p class="eyebrow rv">{{ c("fit.eyebrow") }}</p>
           <h2 class="rv" style="--d: 0.08s" v-html="ch('fit.title')" />
         </div>
-        <div class="fit5">
-          <div class="rv" style="--d: 0.14s">
+        <!-- 手机版：Ideal for / Not for 两个圆角标签切换，一次只看一列（760px 以下才显示，桌面仍是两列并排） -->
+        <div class="fittabs" role="tablist" :aria-label="plainText(ch('fit.title'))">
+          <button
+            v-for="k in (['yes', 'no'] as const)"
+            :id="`fittab-${k}`"
+            :key="k"
+            type="button"
+            role="tab"
+            :aria-selected="fitTab === k ? 'true' : 'false'"
+            :aria-controls="`fitlist-${k}`"
+            @click="fitTab = k"
+          >
+            {{ c(`fit.${k}.title`) }}
+          </button>
+        </div>
+        <div class="fit5" :class="`show-${fitTab}`">
+          <div id="fitlist-yes" class="rv" style="--d: 0.14s">
             <h4>{{ c("fit.yes.title") }}</h4>
             <ul class="rows yes">
               <li v-for="i in list('fit.yes.items')" :key="i">{{ c(`fit.yes.items.${i}`) }}</li>
             </ul>
           </div>
-          <div class="rv" style="--d: 0.24s">
+          <div id="fitlist-no" class="rv" style="--d: 0.24s">
             <h4>{{ c("fit.no.title") }}</h4>
             <ul class="rows no">
               <li v-for="i in list('fit.no.items')" :key="i">{{ c(`fit.no.items.${i}`) }}</li>
@@ -166,6 +181,7 @@
 
 <script setup lang="ts">
 import "~/assets/css/pages/treatment.css";
+import "~/assets/css/pages/treatment.extra.css";
 
 const props = defineProps<{ ctx: Awaited<ReturnType<typeof useTreatment>> }>();
 const { c, ch, img, alt, focus, raw, list, on, entity } = props.ctx;
@@ -180,6 +196,9 @@ const box = useBookBox(
   () => "Complimentary Consultation",
   () => entity.value.slug
 );
+
+// 手机版「适合人群」当前显示哪一列
+const fitTab = ref<"yes" | "no">("yes");
 
 const faqEl = ref<HTMLElement>();
 useOneOpen(faqEl);

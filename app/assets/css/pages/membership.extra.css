@@ -16,3 +16,254 @@
   font-variant-numeric: lining-nums;
   font-feature-settings: "lnum" 1;
 }
+
+/* ======================================================================
+   手机版（760px 以下；桌面和平板不变）
+   字号统一：区块标题 34 / 眉题 10·600·0.22em / 正文 14 / 说明 12.5 / 按钮 10.5·600·0.2em；左右 24、区块上下 56
+   ====================================================================== */
+@media (max-width: 760px) {
+  .pg-membership .wrap {
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+  .pg-membership .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--clay);
+  }
+  .pg-membership .head h2,
+  .pg-membership .closing h2 {
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  /* 各区块上下留白一致（FAQ 原来有一条更高的规则 #faq.tsec，粉色和米色两块之间显得不均匀） */
+  .pg-membership .tsec,
+  .pg-membership #faq.tsec,
+  .pg-membership .closing.tsec {
+    padding-block: 56px;
+  }
+  .pg-membership .faqrev .faqside h2 {
+    font-size: 34px;
+  }
+  .pg-membership #faq summary {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .pg-membership #faq details p,
+  .pg-membership #faq details div {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .pg-membership .head {
+    gap: 10px;
+  }
+  .pg-membership .btn {
+    padding: 16px 20px;
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+  }
+
+  /* ---- 首屏：图片铺满宽度、按原图比例；左上角一行小字（hero.tag.kicker），标题压在左下 ---- */
+  .pg-membership .crumbs {
+    display: none;
+  }
+  .pg-membership .phero {
+    padding: 0 0 56px;
+  }
+  .pg-membership .phero > .wrap {
+    padding: 0;
+  }
+  /* 图片按原图比例完整显示（四张脸都在画面里），不裁切 */
+  .pg-membership .pframe {
+    height: auto;
+  }
+  .pg-membership .pframe img {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: initial;
+  }
+  .pg-membership .pframe::after {
+    background: linear-gradient(180deg, rgba(47, 34, 29, 0.28) 0%, rgba(47, 34, 29, 0) 26%, rgba(47, 34, 29, 0) 50%, rgba(47, 34, 29, 0.7) 100%);
+  }
+  .pg-membership .ptag {
+    display: block;
+    top: 18px;
+    left: 24px;
+    right: auto;
+    text-align: left;
+  }
+  .pg-membership .ptag i {
+    display: none;
+  }
+  .pg-membership .ptitle {
+    left: 24px;
+    right: auto;
+    bottom: 14px;
+    font-size: 46px;
+  }
+
+  /* 首屏下面：标题句 → 简介 → 白色价格卡（价格、说明、包含项目、加入按钮）→ “先聊聊” */
+  .pg-membership .pbody {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-top: 28px;
+    padding: 0 24px;
+  }
+  .pg-membership .pl,
+  .pg-membership .pr,
+  .pg-membership .pjoin {
+    display: contents;
+  }
+  .pg-membership .pl .kicker {
+    display: none;
+  }
+  .pg-membership .pline {
+    order: 1;
+    font-size: 34px;
+    line-height: 1.05;
+  }
+  .pg-membership .pr .lede {
+    order: 2;
+    margin-top: 14px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  /* 卡片由三段拼成，同一个白底：价格 → 包含项目 → 按钮（按钮用白色边框把卡片底边补齐） */
+  .pg-membership .pprice {
+    order: 3;
+    margin-top: 24px;
+    padding: 24px 24px 16px;
+    border-top: 0;
+    background: #fff;
+    display: grid;
+    gap: 6px;
+  }
+  .pg-membership .pricetag b {
+    font-size: 44px;
+  }
+  .pg-membership .pprice .pricenote {
+    font-size: 12.5px;
+  }
+  .pg-membership .pr .chips {
+    order: 4;
+    display: grid;
+    gap: 0;
+    white-space: normal;
+    padding: 0 24px 20px;
+    border: 0;
+    background: #fff;
+  }
+  .pg-membership .pr .chips > span {
+    display: flex;
+    gap: 12px;
+    padding: 11px 0;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--fg);
+  }
+  .pg-membership .pr .chips > span:first-child {
+    padding-left: 0;
+  }
+  .pg-membership .pr .chips > span::before,
+  .pg-membership .pr .chips > span + span::before {
+    content: "✓";
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    background: none;
+    color: var(--clay);
+  }
+  .pg-membership .pjoin .btn {
+    order: 5;
+    width: 100%;
+    border: solid #fff;
+    border-width: 0 24px 24px;
+    background-clip: padding-box;
+  }
+  .pg-membership .ptalk {
+    order: 6;
+    margin-top: 18px;
+    text-align: center;
+  }
+
+  /* ---- What's included：大数字在左，说明在右，一行一项；说明文字缩小成灰色小字 ---- */
+  .pg-membership .hhead {
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .pg-membership .hintro {
+    padding-top: 0;
+  }
+  .pg-membership .hintro p {
+    font-size: 14px;
+    text-align: left;
+  }
+  .pg-membership .hintro .tagline {
+    font-size: 22px;
+  }
+  .pg-membership .inc3 {
+    row-gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .pg-membership .inc3 article {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .pg-membership .inc3 .num,
+  .pg-membership .inc3 .num.rv {
+    grid-column: 1;
+    grid-row: 1 / 5;
+    align-self: start;
+    font-size: 44px;
+    transform: none;
+  }
+  .pg-membership .inc3 .cap {
+    display: none;
+  }
+  .pg-membership .inc3 .lbl {
+    grid-column: 2;
+    margin: 0;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+  }
+  .pg-membership .inc3 h3 {
+    grid-column: 2;
+    margin: 4px 0 2px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+  .pg-membership .inc3 article > p:not(.num):not(.cap) {
+    grid-column: 2;
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .pg-membership .inc3 .more {
+    grid-column: 2;
+    margin-top: 2px;
+    font-size: 10px;
+  }
+  .pg-membership .incfoot {
+    margin-top: 20px;
+    border-top: 0;
+    padding-top: 0;
+  }
+}

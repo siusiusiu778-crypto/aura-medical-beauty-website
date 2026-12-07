@@ -1,5 +1,5 @@
 /* 首页手机版调整（原型里没有的部分）：
-   1. 各区块标题统一字号；2. About 区块变矮；3. 下面滚动的那一条重新设计；4. 到店流程四步改成 2 x 2 的小卡。
+   1. 各区块标题统一字号；2. About 区块变矮；3. 下面滚动的那一条重新设计；4. 文件末尾「手机首页 v2」：区块顺序、新区块和各区块的手机排版。
    只在手机宽度生效，桌面和平板不变。 */
 
 /* ---------- 标题：手机上统一 34px（首屏标题和 “Start with your goal” 本来就是 34px） ---------- */
@@ -59,41 +59,544 @@
   }
 }
 
-/* ---------- 到店流程：四步改成 2 x 2 小卡，整块高度从约 1290px 降到约 680px ---------- */
-@media (max-width: 760px) {
-  .pg-home .journey {
-    padding-block: 64px;
-  }
-  .pg-home .journey .head {
-    margin-bottom: 32px;
-  }
-  .pg-home .j4 {
-    grid-template-columns: 1fr 1fr;
-    column-gap: 20px;
-    row-gap: 28px;
-  }
-  .pg-home .j4 li {
-    padding: 18px 0 0;
-  }
-  .pg-home .j4 .k {
-    margin-bottom: 8px;
-  }
-  .pg-home .j4 h3 {
-    font-size: 21px;
-    line-height: 1.15;
-  }
-  .pg-home .j4 p {
-    margin-top: 8px;
-    font-size: 12.5px;
-    line-height: 1.55;
-  }
-  .pg-home .journey .cta {
-    margin-top: 36px;
-  }
-}
-
 /* 返回顶部按钮：首页的 .pg-home button { color: inherit } 优先级高于 chrome.css 里的 .totop，
    箭头被染成了正文深色；这里改回和其他页面一致的白色 */
 .pg-home .totop {
   color: #fbf4ef;
+}
+
+/* ======================================================================
+   手机首页 v2（760px 以下；桌面和平板不受影响）
+   顺序：首屏 → 主推器械（新）→ Most loved → This season → Find your treatment → 会员（新）→ About → 到店流程
+   字号统一：区块标题 34 / 卡片标题 22 / 小标题 19 / 眉题 10·600·0.22em / 正文 14 / 说明 12.5 / 按钮 10.5·600·0.2em
+   间距：左右 24、区块上下 56。器械、Most loved、Find your treatment、会员、About 各自控制在一屏以内。
+   ====================================================================== */
+.pg-home .mob,
+.pg-home .jpm {
+  display: none;
+}
+@media (max-width: 760px) {
+  .pg-home .mob {
+    display: block;
+  }
+
+  /* ---- 顺序：main 变成纵向 flex，用 order 排，不动桌面的 DOM 顺序 ---- */
+  .pg-home main#top {
+    display: flex;
+    flex-direction: column;
+  }
+  .pg-home .hero { order: 1; }
+  .pg-home .mdev { order: 2; }
+  .pg-home .stars { order: 3; }
+  .pg-home .promo-sec { order: 4; }
+  .pg-home .results { order: 5; }
+  .pg-home .mprime { order: 6; }
+  .pg-home .about3 { order: 7; }
+  .pg-home .journey { order: 8; }
+
+  /* ---- 统一字号 ---- */
+  .pg-home .label,
+  .pg-home .results .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+  .pg-home .about3 .acopy .label {
+    color: var(--clay-lt);
+  }
+  .pg-home .mdev h2,
+  .pg-home .mprime h2,
+  .pg-home .results h2,
+  .pg-home .promo-sec h2,
+  .pg-home .stars h2,
+  .pg-home .about3 h2.big,
+  .pg-home .journey h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .pg-home .gut,
+  .pg-home .wrap {
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+  .pg-home .btn-lg {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+  }
+
+  /* ---- 主推器械（新）：圆角胶囊切换三台器械 ---- */
+  .pg-home .mdev {
+    padding: 56px 24px;
+    background: var(--bg);
+  }
+  .pg-home .mdev h2 {
+    margin: 10px 0 20px;
+  }
+  .pg-home .mdtabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .pg-home .mdtabs button {
+    border: 1px solid var(--line);
+    background: transparent;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font: 600 10px/1 var(--sans);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg);
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .pg-home .mdtabs button[aria-selected="true"] {
+    background: var(--cocoa);
+    border-color: var(--cocoa);
+    color: var(--cream);
+  }
+  .pg-home .mdimg {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .pg-home .mdimg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pg-home .mdpanel h3 {
+    margin: 16px 0 6px;
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.15;
+  }
+  .pg-home .mdpanel p {
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+    /* 简介最多两行，保证整块在一屏内 */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .pg-home .mdmore {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--fg);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 3px;
+  }
+
+  /* ---- Most loved：方图（88px）+ 名称 + 一句话 + 箭头的列表 ---- */
+  .pg-home .stars {
+    margin-block: 0;
+    background: var(--surface);
+  }
+  .pg-home .stars .pin {
+    padding-block: 56px;
+  }
+  .pg-home .shead {
+    justify-items: start;
+    text-align: left;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .pg-home .stars .track {
+    display: block;
+    border-top: 1px solid var(--line);
+  }
+  .pg-home .star {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr) 14px;
+    column-gap: 16px;
+    row-gap: 2px;
+    align-items: center;
+    justify-items: start;
+    text-align: left;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .pg-home .star .ph {
+    grid-row: 1 / 3;
+    width: 88px;
+    margin: 0;
+  }
+  .pg-home .star .no {
+    display: none;
+  }
+  .pg-home .star h3 {
+    grid-column: 2;
+    align-self: end;
+    font-size: 19px;
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .pg-home .star .effect {
+    grid-column: 2;
+    align-self: start;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .pg-home .star::after {
+    content: "→";
+    grid-column: 3;
+    grid-row: 1 / 3;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ---- This season：放在 Most loved 后面（限时活动接在招牌项目之后），图片压扁一些 ---- */
+  .pg-home .promo-sec {
+    padding-block: 56px;
+    background: var(--bg);
+  }
+  .pg-home .promo-in {
+    gap: 20px;
+  }
+  .pg-home .promo-img {
+    aspect-ratio: 16 / 10;
+  }
+  .pg-home .promo-copy {
+    gap: 14px;
+  }
+  .pg-home .promo-main {
+    padding-top: 14px;
+  }
+  .pg-home .promo-main b {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.15;
+  }
+  .pg-home .promo-main span {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .pg-home .olist li {
+    padding: 10px 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .pg-home .promo-sec .note {
+    font-size: 12.5px !important;
+  }
+
+  /* ---- Find your treatment：手风琴（编号 · 名称 · 加号），展开显示图片和包含项目；桌面的图片网格在手机上隐藏 ---- */
+  .pg-home .results {
+    padding-bottom: 0;
+    background: var(--surface);
+  }
+  .pg-home .results .stage {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+  .pg-home .results .head {
+    margin-bottom: 20px;
+  }
+  .pg-home .fxgrid {
+    display: none;
+  }
+  .pg-home .mg {
+    border-bottom: 1px solid var(--line);
+  }
+  .pg-home .mg:first-child {
+    border-top: 1px solid var(--line);
+  }
+  .pg-home .mghd {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr) 36px;
+    align-items: center;
+  }
+  .pg-home .mgno {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--clay);
+  }
+  .pg-home .mgname {
+    display: block;
+    width: 100%;
+    padding: 13px 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 1.2;
+    color: var(--fg);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+  /* 展开后名称是链接：按下或悬停时加粗、斜体 */
+  .pg-home a.mgname:hover,
+  .pg-home a.mgname:focus-visible,
+  .pg-home a.mgname:active {
+    font-weight: 600;
+    font-style: italic;
+    color: var(--clay);
+  }
+  .pg-home .mg.open .mgname {
+    font-size: 22px;
+  }
+  .pg-home .mgpm {
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 44px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  /* 加号 / 减号：两条细线，展开时竖线转平 */
+  .pg-home .mgpm .pm,
+  .pg-home .jpm .pm {
+    position: relative;
+    width: 12px;
+    height: 12px;
+  }
+  .pg-home .mgpm .pm::before,
+  .pg-home .mgpm .pm::after,
+  .pg-home .jpm .pm::before,
+  .pg-home .jpm .pm::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5.5px;
+    width: 12px;
+    height: 1px;
+    background: var(--fg);
+    transition: transform 0.35s var(--ease);
+  }
+  .pg-home .mgpm .pm::after,
+  .pg-home .jpm .pm::after {
+    transform: rotate(90deg);
+  }
+  .pg-home .mgpm[aria-expanded="true"] .pm::after,
+  .pg-home .jpm[aria-expanded="true"] .pm::after {
+    transform: rotate(0deg);
+  }
+  /* 展开 / 收起的动画：高度从 0 过渡到内容高度 */
+  .pg-home .mgbody,
+  .pg-home .j4 .jbody {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s var(--ease);
+  }
+  .pg-home .mg.open .mgbody,
+  .pg-home .j4 li.mopen .jbody {
+    grid-template-rows: 1fr;
+  }
+  .pg-home .mgin,
+  .pg-home .j4 .jbody > p {
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .pg-home .mg.open .mgin,
+  .pg-home .j4 li.mopen .jbody > p {
+    opacity: 1;
+    transition-delay: 0.1s;
+  }
+  .pg-home .mgimg {
+    display: block;
+    position: relative;
+    aspect-ratio: 5 / 2;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .pg-home .mgimg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pg-home .mgitems {
+    margin: 10px 0 16px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  /* ---- 会员卡片（新） ---- */
+  .pg-home .mprime {
+    padding: 56px 24px;
+    background: var(--bg);
+  }
+  .pg-home .mpcard {
+    display: grid;
+    grid-template-columns: 42% minmax(0, 1fr);
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  .pg-home .mpimg {
+    display: block;
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .pg-home .mpimg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pg-home .mpcopy {
+    display: grid;
+    gap: 10px;
+  }
+  .pg-home .mpcopy h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .pg-home .mpcopy h2 em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--clay);
+  }
+  .pg-home .mpline {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .pg-home .mpline em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--clay);
+  }
+  .pg-home .mpprice {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .pg-home .mpprice b {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 26px;
+    color: var(--fg);
+  }
+
+  /* ---- About：一屏内（图片 16:10 在上面已设）；正文 14 ---- */
+  .pg-home .about3 .acopy {
+    gap: 12px;
+    padding: 28px 24px;
+  }
+  .pg-home .about3 .acopy p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ---- 到店流程：竖向时间线（圆点 + 竖线），每步点加号展开说明 ---- */
+  .pg-home .journey {
+    padding-block: 56px;
+    background: var(--surface);
+  }
+  .pg-home .journey .head {
+    justify-items: start;
+    text-align: left;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+  .pg-home .j4 {
+    display: block;
+    position: relative;
+    padding-left: 24px;
+  }
+  .pg-home .j4::before {
+    content: "";
+    position: absolute;
+    left: 3.5px;
+    top: 6px;
+    bottom: 10px;
+    width: 1px;
+    background: rgba(47, 34, 29, 0.25);
+  }
+  .pg-home .j4 li {
+    padding: 0 40px 18px 0;
+  }
+  .pg-home .j4 li:last-child {
+    padding-bottom: 0;
+  }
+  .pg-home .j4 li::before {
+    left: -24px;
+    right: auto;
+    top: 2px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cocoa);
+  }
+  .pg-home .j4 li::after {
+    display: none;
+  }
+  .pg-home .j4 .k {
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+  .pg-home .j4 .k::before {
+    content: "Step ";
+  }
+  .pg-home .j4 h3 {
+    font-size: 19px;
+    line-height: 1.15;
+    color: var(--fg);
+  }
+  .pg-home .j4 p {
+    margin: 0;
+    padding-top: 6px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  /* 每步右上角的加号 */
+  .pg-home .jpm {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    top: 6px;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    margin-right: -12px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .pg-home .journey .cta {
+    margin-top: 32px;
+  }
+}
+
+/* 系统开了"减少动态效果"时，滚动条不自动走（无障碍要求），改成可以用手指横向滑动 */
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .pg-home .about3 .values {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pg-home .about3 .values::-webkit-scrollbar {
+    display: none;
+  }
 }

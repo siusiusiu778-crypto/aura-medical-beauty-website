@@ -1,0 +1,321 @@
+/* 治疗页的补充样式（treatment.css 由脚本生成，不手改）。
+   这里只有手机版（760px 以下）的排版，桌面和平板不变。
+   字号统一：区块标题 34 / 小标题 19 / 眉题 10·600·0.22em / 正文 14 / 说明 12.5 / 按钮 10.5·600·0.2em；左右 24、区块上下 56 */
+
+/* 「适合人群」的切换标签只在手机上出现 */
+.pg-treatment .fittabs {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  /* ---- 统一字号 ---- */
+  .pg-treatment .wrap {
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+  .pg-treatment .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--clay);
+  }
+  .pg-treatment .head h2,
+  .pg-treatment .closing h2 {
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  .pg-treatment .tsec,
+  .pg-treatment .closing.tsec {
+    padding-block: 56px;
+  }
+  .pg-treatment .head {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .pg-treatment .btn {
+    padding: 16px 20px;
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+  }
+
+  /* ---- 首屏：不要面包屑和返回箭头；图片铺满宽度，分类眉题和标题压在图片下部的深色渐变上 ---- */
+  .pg-treatment .crumbs {
+    display: none;
+  }
+  .pg-treatment .thtop {
+    padding: 0 0 40px;
+  }
+  .pg-treatment .thero2 {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    /* 图片区（含压在上面的眉题和标题）约占屏幕高度的 30%：第一行留空，眉题和标题各占一行 */
+    grid-template-rows: max(56px, calc(30svh - 132px)) auto auto;
+    gap: 0;
+    padding: 0;
+    align-items: stretch;
+  }
+  /* 文字容器拆开，让眉题、标题和下面的内容各自进网格 */
+  .pg-treatment .thero2 .tx {
+    display: contents;
+  }
+  .pg-treatment .tframe {
+    grid-row: 1 / 4;
+    grid-column: 1;
+    padding: 0;
+    position: relative;
+  }
+  .pg-treatment .tframe::before {
+    display: none;
+  }
+  .pg-treatment .tframe .ph {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .pg-treatment .tframe::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgba(47, 34, 29, 0) 30%, rgba(47, 34, 29, 0.78) 100%);
+  }
+  .pg-treatment .thero2 .kicker {
+    grid-row: 2;
+    grid-column: 1;
+    position: relative;
+    z-index: 2;
+    margin: 0 0 10px;
+    padding: 0 24px;
+    color: #fbf4ef;
+    align-self: end;
+  }
+  .pg-treatment .thero2 .big {
+    grid-row: 3;
+    grid-column: 1;
+    position: relative;
+    z-index: 2;
+    padding: 0 24px 22px;
+    white-space: normal;
+    font-size: 34px;
+    line-height: 1.05;
+    color: #fff;
+  }
+  .pg-treatment .thero2 .big em {
+    color: var(--clay-lt);
+  }
+  .pg-treatment .thero2 .lede {
+    grid-column: 1;
+    margin: 24px 24px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: none;
+  }
+  /* 首屏的特点（chips）：一行一个，横着写，行与行之间细线 */
+  .pg-treatment .thero2 .chips {
+    grid-column: 1;
+    display: grid;
+    gap: 0;
+    margin: 18px 24px 0;
+    padding: 0;
+    border-top: 1px solid var(--fg);
+    border-bottom: 0;
+  }
+  .pg-treatment .thero2 .chips > span {
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    padding: 10px 0;
+    font-family: var(--serif);
+    font-size: 17px;
+    line-height: 1.25;
+    letter-spacing: 0;
+    text-transform: none;
+    white-space: normal;
+    color: var(--fg);
+  }
+  .pg-treatment .thero2 .bookbox,
+  .pg-treatment .thero2 .ctas {
+    grid-column: 1;
+    min-width: 0;
+    margin: 22px 24px 0;
+  }
+  /* 预约下拉和按钮：宽度跟屏幕走（左右各留 24），字号缩小，不再撑出屏幕 */
+  .pg-treatment .thero2 .bookbox {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-treatment .thero2 .bookbox .bbrow,
+  .pg-treatment .thero2 .bookbox > .btn {
+    width: 100%;
+    min-width: 0;
+  }
+  .pg-treatment .thero2 .bbrow summary {
+    min-width: 0;
+    padding: 13px 16px;
+    font-size: 14px;
+  }
+  .pg-treatment .thero2 .bbrow summary .bbl {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ---- How it works：只留标题和图片；图片和标题左右交错（单数图左、双数图右） ---- */
+  .pg-treatment .hhead {
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .pg-treatment .hintro {
+    padding-top: 0;
+  }
+  /* 介绍段在手机上不显示，只留下面那句斜体短句 */
+  .pg-treatment .hintro > div {
+    display: none;
+  }
+  .pg-treatment .hintro .tagline {
+    margin-top: 0;
+  }
+  .pg-treatment .bcards.photo {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+  }
+  .pg-treatment .bcards.photo > div,
+  .pg-treatment .bcards.photo > div:nth-child(even) {
+    grid-template-columns: 58% minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: center;
+    margin-top: 0;
+    padding: 0;
+    border: 0;
+  }
+  .pg-treatment .bcards.photo .bimg {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    aspect-ratio: 4 / 5;
+  }
+  .pg-treatment .bcards.photo h3 {
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0;
+    border-top: 0;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+  .pg-treatment .bcards.photo h3::before,
+  .pg-treatment .bcards.photo h3[data-zone]::before {
+    content: none;
+  }
+  .pg-treatment .bcards.photo > div:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) 58%;
+  }
+  .pg-treatment .bcards.photo > div:nth-child(even) .bimg {
+    grid-column: 2;
+  }
+  .pg-treatment .bcards.photo > div:nth-child(even) h3 {
+    grid-column: 1;
+    text-align: right;
+  }
+  .pg-treatment .bcards.photo p {
+    display: none;
+  }
+
+  /* ---- 适合人群：圆角胶囊标签切换，一次显示一列；手机上不放配图 ---- */
+  .pg-treatment .fittabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .pg-treatment .fittabs button {
+    border: 1px solid var(--line);
+    background: transparent;
+    border-radius: 999px;
+    padding: 11px 16px;
+    white-space: nowrap;
+    font: 600 10px/1 var(--sans);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg);
+    cursor: pointer;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .pg-treatment .fittabs button[aria-selected="true"] {
+    background: var(--cocoa);
+    border-color: var(--cocoa);
+    color: var(--cream);
+  }
+  .pg-treatment .fit5 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-treatment .fit5 h4,
+  .pg-treatment .fit5 .fitimg,
+  .pg-treatment .fit5.show-yes #fitlist-no,
+  .pg-treatment .fit5.show-no #fitlist-yes {
+    display: none;
+  }
+  .pg-treatment .rows li {
+    padding: 12px 0;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .pg-treatment .pairnote {
+    padding: 14px 18px;
+    font-size: 17px;
+  }
+
+  /* ---- 技术介绍（About the treatment）：标题 34、小标题 19、正文 14 ---- */
+  .pg-treatment .tcopy {
+    padding: 40px 24px 44px;
+  }
+  .pg-treatment .tcopy h2 {
+    font-size: 34px;
+    line-height: 1.05;
+  }
+  .pg-treatment .tsteps li {
+    grid-template-columns: 34px minmax(0, 1fr);
+    gap: 10px;
+    padding: 14px 0;
+  }
+  .pg-treatment .tsteps .n {
+    font-size: 19px;
+  }
+  .pg-treatment .tsteps b {
+    font-size: 19px;
+    margin-bottom: 4px;
+  }
+  .pg-treatment .tsteps .tdd,
+  .pg-treatment .tsteps span {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ---- FAQ：问题 17、回答 14 ---- */
+  .pg-treatment .faqgrid .head h2 {
+    font-size: 34px;
+    line-height: 1.05;
+  }
+  .pg-treatment summary {
+    font-size: 17px;
+    line-height: 1.3;
+  }
+  .pg-treatment details {
+    padding-block: 14px;
+  }
+  .pg-treatment details p,
+  .pg-treatment details div {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ---- 结尾引导块：标题 30、正文 14 ---- */
+  .pg-treatment .closing h2 {
+    font-size: 30px;
+    line-height: 1.1;
+  }
+  .pg-treatment .closing p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}

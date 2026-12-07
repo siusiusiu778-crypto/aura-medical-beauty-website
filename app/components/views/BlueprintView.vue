@@ -11,7 +11,7 @@
         <div class="fbnav">
           <button type="button" class="fbarrow" aria-label="Previous proportion" @click="step(-1)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg></button>
           <div ref="chipsEl" class="fbchips" :class="{ auto }" role="group" aria-label="Show a proportion">
-            <button v-for="(m, k) in modes" :key="m.key" type="button" :aria-pressed="current === k ? 'true' : 'false'" :class="{ done: current > k }" @click="pick(k)"><i>{{ String(k + 1).padStart(2, "0") }}</i>{{ m.short }}</button>
+            <button v-for="(m, k) in modes" :key="m.key" type="button" :aria-pressed="current === k ? 'true' : 'false'" :class="{ done: current > k }" @click="pick(k)"><i>{{ String(k + 1).padStart(2, "0") }}</i><span class="lb">{{ m.short }}</span></button>
           </div>
           <button type="button" class="fbarrow" aria-label="Next proportion" @click="step(1)"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" /></svg></button>
         </div>
@@ -110,7 +110,8 @@
       <div class="wrap">
         <h2 class="rv" v-html="ch('closing.title')" />
         <p class="rv" style="--d: 0.1s">{{ c("closing.text") }}</p>
-        <a class="btn rv" style="--d: 0.2s" href="#book" role="button" @click.prevent="book.open()">{{ c("closing.cta.label") }}</a>
+        <!-- 内容里没有 closing.cta.label 时按钮是空白的：先借用首屏按钮的文字（Book a Consultation） -->
+        <a class="btn rv" style="--d: 0.2s" href="#book" role="button" @click.prevent="book.open()">{{ c("closing.cta.label") || c("hero.cta.label") }}</a>
       </div>
     </section>
   </main>
@@ -118,6 +119,7 @@
 
 <script setup lang="ts">
 import "~/assets/css/pages/blueprint.css";
+import "~/assets/css/pages/blueprint.extra.css";
 // 脸部比例图与图上的圆点是代码资产（由原型抽出的 SVG），不进 CMS；图片地址与文字来自内容
 import mapSvg from "~/assets/fragments/facial-blueprint-map.svg.html?raw";
 import dotsScale from "~/assets/fragments/facial-blueprint-dots-scale.svg.html?raw";
