@@ -140,6 +140,7 @@
 
 <script setup lang="ts">
 import "~/assets/css/pages/home.css";
+import "~/assets/css/pages/home.extra.css";
 
 const props = defineProps<{ ctx: Awaited<ReturnType<typeof usePageContent>> }>();
 const { c, ch, img, alt, focus, raw, list, on } = props.ctx;
