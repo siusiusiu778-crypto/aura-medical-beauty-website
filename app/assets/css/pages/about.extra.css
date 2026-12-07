@@ -129,7 +129,8 @@
 .pg-about .std4 li.rv h3 {
   transition-delay: calc(var(--d, 0s) + 0.18s);
 }
-.pg-about .std4 li.rv p {
+.pg-about .std4 li.rv p,
+.pg-about .std4 li.rv .sbody {
   transition-delay: calc(var(--d, 0s) + 0.24s);
 }
 .pg-about .std4 li.rv.in::before,
@@ -180,5 +181,216 @@
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+}
+
+/* ======================================================================
+   手机版（760px 以下；桌面和平板不变）
+   字号统一：区块标题 34 / 小标题 19 / 眉题 10·600·0.22em / 正文 14 / 说明 12.5；左右 24、区块上下 56
+   ====================================================================== */
+/* 「What makes us different」的展开按钮只在手机上出现 */
+.pg-about .spm {
+  display: none;
+}
+@media (max-width: 760px) {
+  .pg-about .wrap {
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+  .pg-about section {
+    padding-block: 56px;
+  }
+  .pg-about .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+  }
+  .pg-about .h2,
+  .pg-about .bptx .h2 {
+    font-size: 34px;
+    line-height: 1.05;
+  }
+  .pg-about .copy,
+  .pg-about #who .copy,
+  .pg-about .tech .copy,
+  .pg-about .aes .t1 .copy,
+  .pg-about .bptx .copy {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  /* ---- 首屏：文字只留标题，加粗；按钮保留 ---- */
+  .pg-about .ahero .eyebrow,
+  .pg-about .hbar p {
+    display: none;
+  }
+  .pg-about .ahero h1 {
+    margin-top: 0;
+    font-weight: 600;
+    font-size: 50px;
+  }
+
+  /* ---- Who we are：标题 34、正文 14 ---- */
+  .pg-about #who .copy {
+    margin-top: 16px;
+  }
+
+  /* ---- What makes us different：左对齐的手风琴，编号 · 标题 · 加号，点开显示说明 ---- */
+  .pg-about #standards .ctr {
+    text-align: left;
+  }
+  .pg-about .std4 {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    margin-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  .pg-about .std4 li,
+  .pg-about .std4 li:first-child,
+  .pg-about .std4 li:last-child {
+    grid-row: auto;
+    grid-template-columns: 30px minmax(0, 1fr) 36px;
+    grid-template-rows: auto auto;
+    column-gap: 0;
+    row-gap: 0;
+    align-items: center;
+    padding: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .pg-about .std4 li::before,
+  .pg-about .std4 li:first-child::before {
+    display: none;
+  }
+  .pg-about .std4 .n {
+    grid-column: 1;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+  }
+  .pg-about .std4 h3 {
+    grid-column: 2;
+    margin: 0;
+    padding: 15px 0;
+    font-size: 19px;
+    line-height: 1.2;
+  }
+  .pg-about .spm {
+    grid-column: 3;
+    justify-self: end;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 44px;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .pg-about .spm .pm {
+    position: relative;
+    width: 12px;
+    height: 12px;
+  }
+  .pg-about .spm .pm::before,
+  .pg-about .spm .pm::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5.5px;
+    width: 12px;
+    height: 1px;
+    background: var(--fg);
+    transition: transform 0.35s var(--ease);
+  }
+  .pg-about .spm .pm::after {
+    transform: rotate(90deg);
+  }
+  .pg-about .spm[aria-expanded="true"] .pm::after {
+    transform: rotate(0deg);
+  }
+  /* 展开 / 收起：高度过渡 */
+  .pg-about .std4 .sbody {
+    grid-column: 2 / 4;
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.45s var(--ease);
+  }
+  .pg-about .std4 .sbody.open {
+    grid-template-rows: 1fr;
+  }
+  .pg-about .std4 .sbody > p {
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .pg-about .std4 .sbody.open > p {
+    padding-bottom: 16px;
+  }
+
+  /* ---- Authentic, direct from the source：品牌表改成两列小方块（品牌名 + 厂商） ---- */
+  .pg-about .brands,
+  .pg-about .brands tbody {
+    display: block;
+  }
+  .pg-about .brands thead {
+    display: none;
+  }
+  .pg-about .brands tbody {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pg-about .brands tr {
+    display: grid;
+    align-content: start;
+    gap: 6px;
+    padding: 14px;
+    background: var(--surface);
+  }
+  .pg-about .brands td,
+  .pg-about .brands td:first-child,
+  .pg-about .brands td:last-child {
+    display: block;
+    padding: 0;
+    border: 0;
+    text-align: left;
+    white-space: normal;
+  }
+  .pg-about .brands td:first-child {
+    font-size: 17px;
+    line-height: 1.2;
+  }
+  .pg-about .brands td:last-child {
+    font-size: 9.5px;
+  }
+  .pg-about .fda {
+    margin-top: 12px;
+    font-size: 12.5px;
+  }
+
+  /* ---- 图片拼贴：间距统一 8px，横竖一样；嘴唇那张和右边那张一样高 ---- */
+  .pg-about .aes {
+    column-gap: 8px;
+    row-gap: 8px;
+  }
+  .pg-about .aes .t1 {
+    padding-bottom: 20px;
+  }
+  .pg-about .aes .p2,
+  .pg-about .aes .p3 {
+    margin-top: 0;
+    align-self: stretch;
+    box-shadow: none;
+  }
+  .pg-about .aes .p2 {
+    aspect-ratio: auto;
+  }
+  .pg-about .aes .p3 {
+    aspect-ratio: 4 / 5;
+  }
+  .pg-about .aes .side .q {
+    margin-top: 16px;
+    font-size: 22px;
   }
 }

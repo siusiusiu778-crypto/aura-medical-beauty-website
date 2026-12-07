@@ -13,6 +13,38 @@
       </div>
     </section>
 
+    <!-- 手机版专用 · 主推器械（只在 760px 以下显示，桌面不变）
+         CMS-TODO(home-devices): 眉题 “Signature technology”、标题 “Our signature devices”、按钮 “Learn more” 和三台器械的选择（DEVICE_SLUGS）写死；
+         器械名称、简介、图片读治疗数据（/treatments），在 CMS 改治疗卡片即可 -->
+    <section v-if="devices.length" class="mdev mob" aria-labelledby="mdevT">
+      <p class="label">Signature technology</p>
+      <h2 id="mdevT">Our signature <em>devices</em></h2>
+      <div class="mdtabs" role="tablist" aria-label="Devices">
+        <button
+          v-for="(d, i) in devices"
+          :id="`mdtab-${i}`"
+          :key="d.slug"
+          type="button"
+          role="tab"
+          :aria-selected="devIdx === i ? 'true' : 'false'"
+          :aria-controls="`mdpanel-${i}`"
+          :tabindex="devIdx === i ? 0 : -1"
+          @click="devIdx = i"
+          @keydown="onDevKey"
+        >
+          {{ shortName(d.name) }}
+        </button>
+      </div>
+      <div v-for="(d, i) in devices" v-show="devIdx === i" :id="`mdpanel-${i}`" :key="d.slug" class="mdpanel" role="tabpanel" :aria-labelledby="`mdtab-${i}`">
+        <NuxtLink class="mdimg" :to="treatmentPath(d.slug)" tabindex="-1" aria-hidden="true">
+          <img v-if="d.card?.url" :src="d.card.url" alt="" loading="lazy" :style="{ objectPosition: d.card.focus || undefined }" />
+        </NuxtLink>
+        <h3>{{ bi(d.name) }}</h3>
+        <p>{{ bi(d.summary) }}</p>
+        <NuxtLink class="mdmore" :to="treatmentPath(d.slug)">Learn more <span aria-hidden="true">→</span></NuxtLink>
+      </div>
+    </section>
+
     <!-- 2 · 按目标找治疗 -->
     <section v-if="on('results')" id="results" class="results">
       <div class="wrap stage">
@@ -38,7 +70,55 @@
             </ul>
           </NuxtLink>
         </div>
+        <!-- 手机版：按目标找治疗改成手风琴（760px 以下显示，桌面仍是上面的图片网格）。
+             点加号展开，一次只展开一个；展开后点图片或名称进入目标页 -->
+        <div class="mgoals mob">
+          <div v-for="i in list('results.items')" :key="i" class="mg" :class="{ open: goalOpen === i }">
+            <div class="mghd">
+              <span class="mgno" aria-hidden="true">{{ String(i + 1).padStart(2, "0") }}</span>
+              <NuxtLink v-if="goalOpen === i" class="mgname" :to="goalPath(raw<string>(`results.items.${i}.goal`) ?? '')">{{ c(`results.items.${i}.name`) }}</NuxtLink>
+              <button v-else type="button" class="mgname" tabindex="-1" @click="goalOpen = i">{{ c(`results.items.${i}.name`) }}</button>
+              <button
+                type="button"
+                class="mgpm"
+                :aria-expanded="goalOpen === i ? 'true' : 'false'"
+                :aria-controls="`mg-${i}`"
+                :aria-label="`${goalOpen === i ? 'Hide' : 'Show'} ${c(`results.items.${i}.name`)}`"
+                @click="goalOpen = goalOpen === i ? -1 : i"
+              >
+                <span class="pm" aria-hidden="true" />
+              </button>
+            </div>
+            <div :id="`mg-${i}`" class="mgbody">
+              <div class="mgin">
+                <NuxtLink class="mgimg" :to="goalPath(raw<string>(`results.items.${i}.goal`) ?? '')" tabindex="-1" aria-hidden="true">
+                  <img :src="img(`results.items.${i}.image`)" alt="" loading="lazy" :style="{ objectPosition: focus(`results.items.${i}.image`) }" />
+                </NuxtLink>
+                <p class="mgitems">{{ list(`results.items.${i}.bullets`).map(b => c(`results.items.${i}.bullets.${b}`)).join(" · ") }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+    </section>
+
+    <!-- 手机版专用 · 会员卡片（只在 760px 以下显示）。内容读 Membership 页面的首屏（名称、简介、价格、按钮），改那边这里跟着变；
+         CMS-TODO(home-prime): 眉题 “Membership” 和四人合照（app/assets/img/home/prime-faces.webp）写死 -->
+    <section v-if="prime" class="mprime mob" aria-labelledby="mprimeT">
+      <div class="mpcard">
+        <NuxtLink class="mpimg" to="/membership" tabindex="-1" aria-hidden="true">
+          <img src="~/assets/img/home/prime-faces.webp" alt="" loading="lazy" />
+        </NuxtLink>
+        <div class="mpcopy">
+          <p class="label">Membership</p>
+          <h2 id="mprimeT">
+            <NuxtLink to="/membership"><template v-for="i in prime.list('hero.titleLines')" :key="i"><template v-if="i">{{ " " }}</template><span v-html="prime.ch(`hero.titleLines.${i}`)" /></template></NuxtLink>
+          </h2>
+          <p class="mpline" v-html="prime.ch('hero.tagline')" />
+          <p class="mpprice"><b>{{ prime.c("hero.price.amount") }}</b> {{ prime.c("hero.price.unit") }}</p>
+        </div>
+      </div>
+      <button class="btn btn-solid btn-lg mpjoin" type="button" @click="book.open({ preset: prime.raw<string>('hero.join.bookPreset') })">{{ prime.c("hero.join.label") }}</button>
     </section>
 
     <!-- 3 · 本季专题 -->
@@ -124,10 +204,23 @@
           <h2 class="rv" style="--d: 0.08s" v-html="ch('experience.title')" />
         </div>
         <ol id="j4" ref="stepsEl" class="j4 rv" style="--d: 0.16s">
-          <li v-for="i in list('experience.steps')" :key="i" tabindex="0" :class="{ on: activeStep === i }" @mouseenter="holdStep(i)" @focus="holdStep(i)">
+          <li v-for="i in list('experience.steps')" :key="i" tabindex="0" :class="{ on: activeStep === i, mopen: stepOpen === i }" @mouseenter="holdStep(i)" @focus="holdStep(i)">
             <span class="k">{{ String(i + 1).padStart(2, "0") }}</span>
             <h3>{{ c(`experience.steps.${i}.title`) }}</h3>
-            <p>{{ c(`experience.steps.${i}.text`) }}</p>
+            <!-- 手机版：每步右边一个加号，点开才显示说明（桌面不显示这个按钮，说明一直显示） -->
+            <button
+              type="button"
+              class="jpm"
+              :aria-expanded="stepOpen === i ? 'true' : 'false'"
+              :aria-controls="`jstep-${i}`"
+              :aria-label="`${stepOpen === i ? 'Hide' : 'Show'} ${c(`experience.steps.${i}.title`)}`"
+              @click="stepOpen = stepOpen === i ? -1 : i"
+            >
+              <span class="pm" aria-hidden="true" />
+            </button>
+            <div :id="`jstep-${i}`" class="jbody">
+              <p>{{ c(`experience.steps.${i}.text`) }}</p>
+            </div>
           </li>
         </ol>
         <div class="cta rv">
@@ -142,9 +235,46 @@
 import "~/assets/css/pages/home.css";
 import "~/assets/css/pages/home.extra.css";
 
+import type { PageContent, TreatmentSummary } from "~~/shared/types/api";
+
 const props = defineProps<{ ctx: Awaited<ReturnType<typeof usePageContent>> }>();
 const { c, ch, img, alt, focus, raw, list, on } = props.ctx;
 const book = useBooking();
+const { bi } = useTx();
+// 下面有 await，Nuxt 上下文要在第一个 await 之前取
+const api = useApi();
+const deps = useContentDeps();
+
+// ---- 手机版 · 主推器械：从全部治疗里挑出这三台，取不到就不显示这一块（不影响首页其它部分） ----
+const DEVICE_SLUGS = ["thermage-flx", "emface", "exion"];
+const { data: treatmentList } = await useAsyncData("treatment-list", () => api<TreatmentSummary[]>("/treatments").catch(() => []));
+const devices = computed(() =>
+  DEVICE_SLUGS.map(slug => treatmentList.value?.find(t => t.slug === slug)).filter((t): t is TreatmentSummary => !!t)
+);
+const devIdx = ref(0);
+// 手机版：Find your treatment 当前展开的目标、到店流程当前展开的步骤（-1 表示都收起），默认展开第一个
+const goalOpen = ref(0);
+const stepOpen = ref(0);
+/** 标签上只放品牌名：去掉 ®™ 和第一个空格之后的部分（“Exion™ Collagen Lift” → “Exion”） */
+const shortName = (name: TreatmentSummary["name"]) => bi(name).replace(/[®™]/g, "").split(" ")[0];
+/** 标签之间用左右方向键切换 */
+function onDevKey(event: KeyboardEvent) {
+  const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+  if (!step) return;
+  event.preventDefault();
+  devIdx.value = (devIdx.value + step + devices.value.length) % devices.value.length;
+  (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLElement>("[role=tab]")[devIdx.value]?.focus();
+}
+
+// ---- 手机版 · 会员卡片：读 Membership 页面内容；取不到就不显示 ----
+const { data: primePage } = await useAsyncData("home:prime", () => api<PageContent>("/pages/membership").catch(() => null));
+const prime = primePage.value
+  ? useContentReader(
+      computed(() => (deps.edit.active.value && deps.edit.overrides.value.membership) || primePage.value?.content || {}),
+      "membership",
+      deps
+    )
+  : null;
 
 /** 首屏标题：每个词包一层 .w，入场时逐词升起；<em> 里的词包进 em.s（斜体衬线） */
 const heroTitle = computed(() => {

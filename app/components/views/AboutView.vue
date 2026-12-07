@@ -45,7 +45,21 @@
           <li v-for="i in list('standards.items')" :key="i" class="rv" :style="{ '--d': `${0.05 + i * 0.07}s` }">
             <span class="n">{{ String(i + 1).padStart(2, "0") }}</span>
             <h3>{{ c(`standards.items.${i}.title`) }}</h3>
-            <p>{{ c(`standards.items.${i}.text`) }}</p>
+            <!-- 手机版：右边加号，点开才显示说明，一次只开一条（桌面不显示这个按钮，说明一直显示） -->
+            <button
+              type="button"
+              class="spm"
+              :aria-expanded="stdOpen === i ? 'true' : 'false'"
+              :aria-controls="`std-${i}`"
+              :aria-label="`${stdOpen === i ? 'Hide' : 'Show'} ${c(`standards.items.${i}.title`)}`"
+              @click="stdOpen = stdOpen === i ? -1 : i"
+            >
+              <span class="pm" aria-hidden="true" />
+            </button>
+            <!-- 展开状态放在这里而不是 li 上：li 的 in 类由滚动出现动效加上，Vue 改 li 的 class 会把它冲掉，整行就看不见了 -->
+            <div :id="`std-${i}`" class="sbody" :class="{ open: stdOpen === i }">
+              <p>{{ c(`standards.items.${i}.text`) }}</p>
+            </div>
           </li>
         </ol>
       </div>
@@ -131,6 +145,8 @@ import "~/assets/css/pages/about.extra.css";
 const props = defineProps<{ ctx: Awaited<ReturnType<typeof usePageContent>> }>();
 const { c, ch, img, alt, focus, raw, list, on } = props.ctx;
 const book = useBooking();
+// 手机版「What makes us different」当前展开的一条（-1 全部收起），默认展开第一条
+const stdOpen = ref(0);
 
 useReveal({ selector: ".rv,.rv-img,.ahero h1", threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
 </script>

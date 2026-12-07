@@ -94,10 +94,22 @@
               {{ bi(cat.name) }}<span class="chev">⌄</span>
             </button>
             <div class="mapanel">
+              <!-- 手机菜单太长：分组（Dermal Fillers 等）默认收起，点分组名右侧的加号才展开，一次只开一组 -->
               <template v-if="hasGroupNames(cat)">
-                <div v-for="(group, gi) in cat.groups" :key="gi" class="mgrp">
-                  <h5 v-if="group.name">{{ bi(group.name) }}</h5>
-                  <NuxtLink v-for="t in group.treatments" :key="t.slug" :to="treatmentPath(t.slug)" @click="mobileOpen = false">{{ bi(t.name) }}</NuxtLink>
+                <div v-for="(group, gi) in cat.groups" :key="gi" class="mgrp" :class="{ open: !group.name || grpOpen === `${cat.key}:${gi}` }">
+                  <button
+                    v-if="group.name"
+                    type="button"
+                    class="mghead"
+                    :aria-expanded="grpOpen === `${cat.key}:${gi}` ? 'true' : 'false'"
+                    :aria-controls="`mg-${cat.key}-${gi}`"
+                    @click="grpOpen = grpOpen === `${cat.key}:${gi}` ? '' : `${cat.key}:${gi}`"
+                  >
+                    {{ bi(group.name) }}<span class="pm" aria-hidden="true" />
+                  </button>
+                  <div :id="`mg-${cat.key}-${gi}`" class="mglinks">
+                    <NuxtLink v-for="t in group.treatments" :key="t.slug" :to="treatmentPath(t.slug)" @click="mobileOpen = false">{{ bi(t.name) }}</NuxtLink>
+                  </div>
                 </div>
               </template>
               <template v-else>
@@ -106,7 +118,11 @@
             </div>
           </div>
         </template>
-        <a class="btn mnbook" href="#book" role="button" @click.prevent="openBookFromMobile">{{ c("header.mobileBookLabel") || c("header.bookLabel") }}</a>
+      </div>
+      <!-- 预约按钮固定在菜单底部，菜单再长也看得到；文字统一用 Book Now（header.bookLabel），下面一行电话 · 地址 -->
+      <div class="mnfoot">
+        <a class="mbook" href="#book" role="button" @click.prevent="openBookFromMobile">{{ c("header.bookLabel") }}</a>
+        <p v-if="bookInfo" class="mbar-info">{{ bookInfo }}</p>
       </div>
     </div>
   </div>
@@ -126,6 +142,12 @@ const root = ref<HTMLElement>();
 const openCat = ref("");
 const mobileOpen = ref(false);
 const accOpen = ref("");
+// 手机菜单里当前展开的分组，格式 "类别键:分组序号"；空字符串表示全部收起
+const grpOpen = ref("");
+// 菜单底部预约按钮下面的一行小字：电话（CMS 里打开才显示）· 地址第一行
+const bookInfo = computed(() =>
+  [on("footer.contact.phone") ? c("footer.contact.phone.label") : "", c("footer.location.lines.0")].filter(Boolean).join(" · ")
+);
 const q = ref("");
 
 const closeAll = () => {
