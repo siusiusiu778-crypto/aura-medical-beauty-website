@@ -1,0 +1,93 @@
+/* 首页手机版调整（原型里没有的部分）：
+   1. 各区块标题统一字号；2. About 区块变矮；3. 下面滚动的那一条重新设计；4. 到店流程四步改成 2 x 2 的小卡。
+   只在手机宽度生效，桌面和平板不变。 */
+
+/* ---------- 标题：手机上统一 34px（首屏标题和 “Start with your goal” 本来就是 34px） ---------- */
+@media (max-width: 760px) {
+  .pg-home .results h2,
+  .pg-home .promo-sec h2,
+  .pg-home .stars h2,
+  .pg-home .about3 h2.big,
+  .pg-home .journey h2 {
+    font-size: 34px;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+}
+
+/* ---------- About：图片压成横版，文字区收紧，整块高度从约 1000px 降到约 620px ---------- */
+@media (max-width: 860px) {
+  .pg-home .about3 .aimg {
+    aspect-ratio: 16 / 10;
+  }
+}
+@media (max-width: 760px) {
+  .pg-home .about3 .acopy {
+    gap: 14px;
+    padding: 28px 24px 30px;
+  }
+  .pg-home .about3 .acopy p {
+    font-size: 14.5px;
+    line-height: 1.7;
+  }
+
+  /* 滚动条：从 86px 高的大号衬线字，改成 46px 高的细条，小号大写无衬线字，上下各一条细线 */
+  .pg-home .about3 .values {
+    padding-block: 0;
+    border-top: 1px solid rgba(231, 207, 195, 0.22);
+    border-bottom: 1px solid rgba(231, 207, 195, 0.22);
+  }
+  .pg-home .about3 .vtrack {
+    gap: 22px;
+    padding-block: 13px;
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: #cdb3a6;
+    animation-duration: 26s;
+  }
+  .pg-home .about3 .vtrack em {
+    font-family: var(--sans);
+    font-style: normal;
+    color: #e7cfc3;
+  }
+  .pg-home .about3 .vtrack i {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+/* ---------- 到店流程：四步改成 2 x 2 小卡，整块高度从约 1290px 降到约 680px ---------- */
+@media (max-width: 760px) {
+  .pg-home .journey {
+    padding-block: 64px;
+  }
+  .pg-home .journey .head {
+    margin-bottom: 32px;
+  }
+  .pg-home .j4 {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+    row-gap: 28px;
+  }
+  .pg-home .j4 li {
+    padding: 18px 0 0;
+  }
+  .pg-home .j4 .k {
+    margin-bottom: 8px;
+  }
+  .pg-home .j4 h3 {
+    font-size: 21px;
+    line-height: 1.15;
+  }
+  .pg-home .j4 p {
+    margin-top: 8px;
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .pg-home .journey .cta {
+    margin-top: 36px;
+  }
+}
