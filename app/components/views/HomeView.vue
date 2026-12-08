@@ -45,8 +45,8 @@
       </div>
     </section>
 
-    <!-- 新增 · 皮肤检测（手机和桌面都显示）：点图片或 “About skin analysis” 进皮肤检测的介绍页，下面的横幅打开预约面诊
-         CMS-TODO(home-skin-analysis): 眉题 “Skin analysis”、标题 “Know your skin first”、链接文字、横幅文字写死；
+    <!-- 新增 · 皮肤检测（手机和桌面都显示）：点图片或 “About skin analysis” 进皮肤检测的介绍页（预约在介绍页里）面诊
+         CMS-TODO(home-skin-analysis): 眉题 “Skin analysis”、标题 “Know your skin first”、链接文字写死；
          名称链接、简介、图片读治疗 gold-skin-analysis 的数据（/treatments），在 CMS 改那张治疗卡片即可 -->
     <section v-if="skin" id="skin-analysis" class="skinan gut" aria-labelledby="skinanT">
       <div class="skinan-in">
@@ -60,10 +60,6 @@
           <NuxtLink class="skinan-more" :to="treatmentPath(skin.slug)">About skin analysis <span aria-hidden="true">→</span></NuxtLink>
         </div>
       </div>
-      <button class="skinan-banner" type="button" @click="book.open()">
-        <span class="skinan-bt">Not sure where to start?</span>
-        <span class="skinan-bb">Book a consultation <span aria-hidden="true">→</span></span>
-      </button>
     </section>
 
     <!-- 2 · 按目标找治疗 -->
@@ -166,7 +162,9 @@
       </div>
     </section>
 
-    <!-- 4 · 最受欢迎（桌面端固定住，随滚动横向移动） -->
+    <!-- 4 · 最受欢迎 = 主推项目（桌面端固定住，随滚动横向移动）
+         CMS-TODO(home-stars): 主推项目的选择和顺序（STAR_SLUGS）写死：EMFACE、PRF/PRP、RADIESSE、Thermage FLX、Botox & Xeomin、Rejuran；
+         CMS 首页里已有的项目沿用 CMS 的名称、一句话和图片，CMS 里没有的两项（PRF/PRP、RADIESSE）名称和一句话写死、图片读治疗卡片 -->
     <section v-if="on('stars')" id="stars" ref="starsEl" class="stars" :aria-label="c('stars.title')">
       <div class="pin">
         <div class="shead gut">
@@ -176,15 +174,15 @@
         <div class="sview gut">
           <div class="wrap2">
             <div id="starTrack" ref="trackEl" class="track">
-              <NuxtLink v-for="i in list('stars.items')" :key="i" class="star rv" :style="{ '--d': `${(i * 0.1).toFixed(1)}s` }" :to="treatmentPath(raw<string>(`stars.items.${i}.treatment`) ?? '')">
-                <span class="ph"><img :src="img(`stars.items.${i}.image`)" :alt="alt(`stars.items.${i}.image`)" loading="lazy" :style="{ objectPosition: focus(`stars.items.${i}.image`) }" /></span>
+              <NuxtLink v-for="(card, i) in starCards" :key="card.slug" class="star rv" :style="{ '--d': `${(i * 0.1).toFixed(1)}s` }" :to="treatmentPath(card.slug)">
+                <span class="ph"><img :src="card.image" :alt="card.alt" loading="lazy" :style="{ objectPosition: card.focus }" /></span>
                 <span class="no">{{ String(i + 1).padStart(2, "0") }}</span>
-                <h3>{{ c(`stars.items.${i}.name`) }}</h3>
-                <p class="effect">{{ c(`stars.items.${i}.effect`) }}</p>
+                <h3>{{ card.name }}</h3>
+                <p class="effect">{{ card.effect }}</p>
               </NuxtLink>
             </div>
             <div class="sprog" aria-hidden="true">
-              <span>01</span><i><b ref="fillEl" /></i><span>{{ String(list("stars.items").length).padStart(2, "0") }}</span>
+              <span>01</span><i><b ref="fillEl" /></i><span>{{ String(starCards.length).padStart(2, "0") }}</span>
             </div>
           </div>
         </div>
@@ -333,6 +331,51 @@ const heroTitle = computed(() => {
 const values = computed(() => list("about.values").map(i => c(`about.values.${i}`)));
 
 // ---- 最受欢迎：桌面端固定住，随滚动横向移动（移植自原型） ----
+// ---- Most loved：主推项目，选择和顺序写死 ----
+const STAR_SLUGS = ["emface", "under-eye-brightening", "radiesse", "thermage-flx", "botox-xeomin", "rejuran"];
+/** CMS 首页 Most loved 里没有的两项：名称和一句话（用现有治疗文案概括），图片读治疗卡片 */
+const STAR_EXTRA: Record<string, { name: string; effect: string }> = {
+  "under-eye-brightening": { name: "PRF / PRP", effect: "Brighter, healthier-looking under-eyes." },
+  radiesse: { name: "RADIESSE®", effect: "Structure, and a boost to your own collagen." }
+};
+interface StarCard {
+  slug: string;
+  name: string;
+  effect: string;
+  image: string;
+  focus?: string;
+  alt: string;
+}
+const starCards = computed<StarCard[]>(() => {
+  const fromCms = list("stars.items").map(i => ({ i, slug: raw<string>(`stars.items.${i}.treatment`) ?? "" }));
+  const cards: StarCard[] = [];
+  for (const slug of STAR_SLUGS) {
+    const hit = fromCms.find(entry => entry.slug === slug);
+    if (hit) {
+      cards.push({
+        slug,
+        name: c(`stars.items.${hit.i}.name`),
+        effect: c(`stars.items.${hit.i}.effect`),
+        image: img(`stars.items.${hit.i}.image`),
+        focus: focus(`stars.items.${hit.i}.image`),
+        alt: alt(`stars.items.${hit.i}.image`)
+      });
+      continue;
+    }
+    const treatment = treatmentList.value?.find(entry => entry.slug === slug);
+    if (!treatment) continue;
+    const extra = STAR_EXTRA[slug];
+    cards.push({
+      slug,
+      name: extra?.name ?? bi(treatment.name),
+      effect: extra?.effect ?? bi(treatment.summary),
+      image: treatment.card?.url ?? "",
+      focus: treatment.card?.focus || undefined,
+      alt: ""
+    });
+  }
+  return cards;
+});
 const starsEl = ref<HTMLElement>();
 const trackEl = ref<HTMLElement>();
 const fillEl = ref<HTMLElement>();
