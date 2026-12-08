@@ -13,14 +13,35 @@
       </div>
     </section>
 
-    <!-- 页面顺序（桌面和手机一致）：首屏 → Most loved → 皮肤检测 → Find your treatment → Membership → About → 到店流程。
-         从 Most loved 点进治疗页后，治疗页底部的 “Keep exploring” 按同样的顺序引导（Find your treatment → Membership → About → Experience）。
+    <!-- 页面顺序（桌面和手机一致）：首屏 → 主推器械 → Most loved（主推项目）→ Find your treatment → Membership → About → 到店流程。
+         从器械或项目点进治疗页后，治疗页底部的 “Keep exploring” 按同样的顺序引导（Find your treatment → Membership → About → Experience）。
          This season 在桌面和手机都不显示（CMS 里的内容保留，见 home.extra.css）。 -->
 
-    <!-- 2 · 最受欢迎 = 主推项目（桌面端固定住，随滚动横向移动）
-         CMS-TODO(home-stars): 主推项目的选择和顺序（STAR_SLUGS）写死：EMFACE、PRF/PRP、RADIESSE、Thermage FLX、Botox & Xeomin、Rejuran；
+    <!-- 1 · 主推器械（桌面四列、手机 2×2）：AURA 检测仪、海菲秀、热玛吉、Emface。点卡片进对应治疗页。
+         CMS-TODO(home-devices): 眉题 “Signature technology”、标题 “Our signature devices”、四台器械的选择和顺序（DEVICE_SLUGS）写死：
+         Gold Skin Analysis（AURA 检测仪）、HydraFacial®（海菲秀）、Thermage® FLX（热玛吉）、EMFACE®；
+         EMFACE、Thermage 沿用 CMS 首页 Most loved 里已有的名称、一句话和图片；另外两台（检测仪、海菲秀）读治疗卡片的名称、简介、图片 -->
+    <section v-if="deviceCards.length" id="devices" class="devs gut" aria-labelledby="devsT">
+      <div class="devs-in">
+        <div class="shead">
+          <p class="label rv">Signature technology</p>
+          <h2 id="devsT" class="rv" style="--d: 0.08s">Our signature <em>devices</em></h2>
+        </div>
+        <div class="devgrid">
+          <NuxtLink v-for="(d, i) in deviceCards" :key="d.slug" class="dev rv" :style="{ '--d': `${(i * 0.1).toFixed(1)}s` }" :to="treatmentPath(d.slug)">
+            <span class="ph"><img v-if="d.image" :src="d.image" :alt="d.alt" loading="lazy" :style="{ objectPosition: d.focus }" /></span>
+            <span class="no">{{ String(i + 1).padStart(2, "0") }}</span>
+            <h3>{{ d.name }}</h3>
+            <p class="effect">{{ d.effect }}</p>
+          </NuxtLink>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · 最受欢迎 = 主推项目（三个：EMFACE、PRF/PRP、RADIESSE；多于四个时桌面端会固定住、随滚动横向移动）
+         CMS-TODO(home-stars): 主推项目的选择和顺序（STAR_SLUGS）写死；
          CMS 首页里已有的项目沿用 CMS 的名称、一句话和图片，CMS 里没有的两项（PRF/PRP、RADIESSE）名称和一句话写死、图片读治疗卡片 -->
-    <section v-if="on('stars')" id="stars" ref="starsEl" class="stars" :aria-label="c('stars.title')">
+    <section v-if="on('stars')" id="stars" ref="starsEl" class="stars" :class="{ few: starCards.length < 4 }" :aria-label="c('stars.title')">
       <div class="pin">
         <div class="shead gut">
           <p class="label rv">{{ c("stars.label") }}</p>
@@ -44,24 +65,7 @@
       </div>
     </section>
 
-    <!-- 3 · 皮肤检测（手机和桌面都显示）：点图片或 “About skin analysis” 进皮肤检测的介绍页（预约在介绍页里）面诊
-         CMS-TODO(home-skin-analysis): 眉题 “Skin analysis”、标题 “Know your skin first”、链接文字写死；
-         名称链接、简介、图片读治疗 gold-skin-analysis 的数据（/treatments），在 CMS 改那张治疗卡片即可 -->
-    <section v-if="skin" id="skin-analysis" class="skinan gut" aria-labelledby="skinanT">
-      <div class="skinan-in">
-        <NuxtLink class="skinan-img" :to="treatmentPath(skin.slug)" tabindex="-1" aria-hidden="true">
-          <img v-if="skin.card?.url" :src="skin.card.url" alt="" loading="lazy" :style="{ objectPosition: skin.card.focus || undefined }" />
-        </NuxtLink>
-        <div class="skinan-copy">
-          <p class="label">Skin analysis</p>
-          <h2 id="skinanT">Know your <em>skin</em> first</h2>
-          <p class="skinan-text">{{ bi(skin.summary) }}</p>
-          <NuxtLink class="skinan-more" :to="treatmentPath(skin.slug)">About skin analysis <span aria-hidden="true">→</span></NuxtLink>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4 · 按目标找治疗 -->
+    <!-- 3 · 按目标找治疗 -->
     <section v-if="on('results')" id="results" class="results">
       <div class="wrap stage">
         <div class="head">
@@ -118,7 +122,7 @@
       </div>
     </section>
 
-    <!-- 5 · 会员（桌面和手机都显示）。内容读 Membership 页面的首屏（名称、简介、价格、按钮），改那边这里跟着变；
+    <!-- 4 · 会员（桌面和手机都显示）。内容读 Membership 页面的首屏（名称、简介、价格、按钮），改那边这里跟着变；
          CMS-TODO(home-prime): 眉题 “Membership” 和四人合照（app/assets/img/home/prime-faces.webp）写死 -->
     <section v-if="prime" id="membership" class="mprime gut" aria-labelledby="mprimeT">
       <div class="mp-in">
@@ -163,7 +167,7 @@
       </div>
     </section>
 
-    <!-- 6 · 关于 -->
+    <!-- 5 · 关于 -->
     <section v-if="on('about')" id="about" class="about3" :aria-label="c('about.label')">
       <div class="asplit">
         <div class="ph aimg rv-img"><img :src="img('about.image')" :alt="alt('about.image')" :style="{ objectPosition: focus('about.image') }" /></div>
@@ -189,7 +193,7 @@
       </div>
     </section>
 
-    <!-- 7 · 到店流程 -->
+    <!-- 6 · 到店流程 -->
     <section v-if="on('experience')" id="experience" class="journey gut" :aria-label="c('experience.title')">
       <div class="jin">
         <div class="head">
@@ -239,9 +243,9 @@ const api = useApi();
 const deps = useContentDeps();
 
 const { data: treatmentList } = await useAsyncData("treatment-list", () => api<TreatmentSummary[]>("/treatments").catch(() => []));
-// ---- 皮肤检测：读治疗 gold-skin-analysis，取不到就不显示这一块 ----
-const SKIN_SLUG = "gold-skin-analysis";
-const skin = computed(() => treatmentList.value?.find(t => t.slug === SKIN_SLUG) ?? null);
+// ---- 主推器械：按顺序取这四个，取不到的就跳过（四个都取不到就不显示这一块）----
+// AURA 检测仪 = Gold Skin Analysis，海菲秀 = HydraFacial®，热玛吉 = Thermage® FLX
+const DEVICE_SLUGS = ["gold-skin-analysis", "hydrafacial", "thermage-flx", "emface"];
 // 手机版：Find your treatment 当前展开的目标、到店流程当前展开的步骤（-1 表示都收起），默认展开第一个
 const goalOpen = ref(0);
 const stepOpen = ref(0);
@@ -279,7 +283,7 @@ const values = computed(() => list("about.values").map(i => c(`about.values.${i}
 
 // ---- 最受欢迎：桌面端固定住，随滚动横向移动（移植自原型） ----
 // ---- Most loved：主推项目，选择和顺序写死 ----
-const STAR_SLUGS = ["emface", "under-eye-brightening", "radiesse", "thermage-flx", "botox-xeomin", "rejuran"];
+const STAR_SLUGS = ["emface", "under-eye-brightening", "radiesse"];
 /** CMS 首页 Most loved 里没有的两项：名称和一句话（用现有治疗文案概括），图片读治疗卡片 */
 const STAR_EXTRA: Record<string, { name: string; effect: string }> = {
   "under-eye-brightening": { name: "PRF / PRP", effect: "Brighter, healthier-looking under-eyes." },
@@ -293,36 +297,38 @@ interface StarCard {
   focus?: string;
   alt: string;
 }
-const starCards = computed<StarCard[]>(() => {
-  const fromCms = list("stars.items").map(i => ({ i, slug: raw<string>(`stars.items.${i}.treatment`) ?? "" }));
-  const cards: StarCard[] = [];
-  for (const slug of STAR_SLUGS) {
-    const hit = fromCms.find(entry => entry.slug === slug);
-    if (hit) {
-      cards.push({
-        slug,
-        name: c(`stars.items.${hit.i}.name`),
-        effect: c(`stars.items.${hit.i}.effect`),
-        image: img(`stars.items.${hit.i}.image`),
-        focus: focus(`stars.items.${hit.i}.image`),
-        alt: alt(`stars.items.${hit.i}.image`)
-      });
-      continue;
-    }
-    const treatment = treatmentList.value?.find(entry => entry.slug === slug);
-    if (!treatment) continue;
-    const extra = STAR_EXTRA[slug];
-    cards.push({
+/** 一张卡片：CMS 首页 Most loved 里有的项目沿用 CMS 的名称、一句话和图片，没有的读治疗卡片（名称、简介、图片） */
+function buildCard(slug: string): StarCard | null {
+  const hit = list("stars.items")
+    .map(i => ({ i, slug: raw<string>(`stars.items.${i}.treatment`) ?? "" }))
+    .find(entry => entry.slug === slug);
+  if (hit) {
+    return {
       slug,
-      name: extra?.name ?? bi(treatment.name),
-      effect: extra?.effect ?? bi(treatment.summary),
-      image: treatment.card?.url ?? "",
-      focus: treatment.card?.focus || undefined,
-      alt: ""
-    });
+      name: c(`stars.items.${hit.i}.name`),
+      effect: c(`stars.items.${hit.i}.effect`),
+      image: img(`stars.items.${hit.i}.image`),
+      focus: focus(`stars.items.${hit.i}.image`),
+      alt: alt(`stars.items.${hit.i}.image`)
+    };
   }
-  return cards;
-});
+  const treatment = treatmentList.value?.find(entry => entry.slug === slug);
+  if (!treatment) return null;
+  const extra = STAR_EXTRA[slug];
+  return {
+    slug,
+    name: extra?.name ?? bi(treatment.name),
+    effect: extra?.effect ?? bi(treatment.summary),
+    image: treatment.card?.url ?? "",
+    focus: treatment.card?.focus || undefined,
+    alt: ""
+  };
+}
+function notNull<T>(value: T | null): value is T {
+  return value !== null;
+}
+const starCards = computed<StarCard[]>(() => STAR_SLUGS.map(buildCard).filter(notNull));
+const deviceCards = computed<StarCard[]>(() => DEVICE_SLUGS.map(buildCard).filter(notNull));
 const starsEl = ref<HTMLElement>();
 const trackEl = ref<HTMLElement>();
 const fillEl = ref<HTMLElement>();
@@ -360,7 +366,8 @@ function setupStars() {
     if (!raf) raf = requestAnimationFrame(step);
   };
   const size = () => {
-    if (!mq.matches) {
+    // 手机，或卡片不多于四个（一屏放得下）时不固定、不横向滚动
+    if (!mq.matches || starCards.value.length <= 4) {
       sec.classList.remove("hs");
       sec.style.height = "";
       tr.style.transform = "";
