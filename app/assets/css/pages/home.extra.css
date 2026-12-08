@@ -614,7 +614,7 @@
 }
 
 /* ======================================================================
-   皮肤检测（新增，手机和桌面都显示）：图片 + 文字，下面一条横幅打开预约面诊
+   皮肤检测（新增，手机和桌面都显示）：图片 + 文字，点进皮肤检测的介绍页
    ====================================================================== */
 .pg-home .skinan {
   background: var(--bg);
@@ -682,41 +682,6 @@
 .pg-home .skinan-more:hover {
   color: var(--clay);
 }
-/* 横幅：整条是一个按钮，打开预约（有购物车先看购物车，没有就直接进预约系统） */
-.pg-home .skinan-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-  max-width: 1240px;
-  margin: clamp(28px, 4vw, 48px) auto 0;
-  padding: 24px clamp(22px, 3vw, 40px);
-  border: 0;
-  background: var(--cocoa);
-  color: #fff;
-  text-align: left;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-.pg-home .skinan-banner:hover {
-  background: #3a2b25;
-}
-.pg-home .skinan-bt {
-  font-family: var(--serif);
-  font-size: clamp(22px, 2.2vw, 30px);
-  line-height: 1.15;
-}
-.pg-home .skinan-bb {
-  flex: none;
-  padding-bottom: 5px;
-  border-bottom: 1px solid currentColor;
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
 @media (max-width: 760px) {
   .pg-home .skinan {
     padding-block: 56px;
@@ -733,12 +698,5 @@
   .pg-home .skinan-text {
     font-size: 14px;
     line-height: 1.6;
-  }
-  .pg-home .skinan-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 14px;
-    margin-top: 24px;
-    padding: 22px 24px;
   }
 }
