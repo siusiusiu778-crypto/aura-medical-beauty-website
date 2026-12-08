@@ -12,6 +12,7 @@
  *   6. Facial Blueprint 并进 About 页：导航里不再单列，入口是 About 页的横幅（页面本身 /facial-blueprint 仍可访问）
  *   7. 营业时间：周二、五、六 11am–7pm，注射日只有周二 11am–7pm（页脚和 Membership 的 Talk to us 弹窗）
  *   8. Membership 的 Talk to us 弹窗里的电话、邮箱（同页脚）
+ *   9. Gold Skin Analysis 详情页：产品介绍里点明检测用的是 AURA 检测仪（AURA Skin Analyzer）及它读取的六项
  * 对应的 CMS 修改清单见仓库外的《AURA网站CMS修改清单》。
  *
  * 约定（让它将来不碍事）：
@@ -129,7 +130,25 @@ function patchTreatment(slug: string, data: Obj): Obj {
     if (data.group?.en === "Dermal Fillers") data.group = { en: COLLAGEN_GROUP, zh: "" };
     swapEn(data, "content.hero.kicker", "Injectables · Collagen Builders", `Injectables · ${COLLAGEN_GROUP}`);
   }
+  if (slug === "gold-skin-analysis") patchSkinAnalysis(data);
   return data;
+}
+
+/**
+ * Gold Skin Analysis 详情页：产品介绍的地方点明检测用的是 AURA 检测仪（AURA Skin Analyzer），以及它读取哪些指标。
+ * 只在原有文案上加上设备名、改小标题，没有新增任何功效或参数；
+ * 设备的具体参数、功能要是有更多说明，补充后改这里（或直接在 CMS 里写）。
+ */
+function patchSkinAnalysis(data: Obj) {
+  // 产品介绍（How it works）：眉题、标题、第一段里点出设备名
+  swapEn(data, "content.how.eyebrow", "How it works", "The AURA skin analyzer");
+  swapEn(data, "content.how.title", "Know your skin <em>first</em>", "Meet the AURA <em>skin analyzer</em>");
+  replaceEn(data, "content.how.intro", "A medical-grade imaging system photographs your skin", "The AURA skin analyzer, our medical-grade imaging system, photographs your skin");
+  // 它读取的六项（原来的 What we look at）
+  swapEn(data, "content.grid.eyebrow", "What we look at", "What the analyzer reads");
+  swapEn(data, "content.grid.title", "Six things your skin <em>tells us</em>", "Six things the AURA analyzer <em>reads</em>");
+  // 到店流程里拍照这一步
+  replaceEn(data, "content.tech.steps.0.text", "We cleanse your skin and take a set of images", "We cleanse your skin, then the AURA analyzer takes a set of images");
 }
 
 /* ---------------------------------------------------------------- 目标页 */
