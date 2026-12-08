@@ -14,8 +14,8 @@
     </section>
 
     <!-- 手机版专用 · 主推器械（只在 760px 以下显示，桌面不变）
-         CMS-TODO(home-devices): 眉题 “Signature technology”、标题 “Our signature devices”、按钮 “Learn more” 和三台器械的选择（DEVICE_SLUGS）写死；
-         器械名称、简介、图片读治疗数据（/treatments），在 CMS 改治疗卡片即可 -->
+         CMS-TODO(home-devices): 眉题 “Signature technology”、标题 “Our signature devices”、按钮 “Learn more” 和五个主推项目的选择、标签（DEVICE_SLUGS、DEVICE_LABELS）写死；
+         名称、简介、图片读治疗数据（/treatments），在 CMS 改治疗卡片即可 -->
     <section v-if="devices.length" class="mdev mob" aria-labelledby="mdevT">
       <p class="label">Signature technology</p>
       <h2 id="mdevT">Our signature <em>devices</em></h2>
@@ -32,7 +32,7 @@
           @click="devIdx = i"
           @keydown="onDevKey"
         >
-          {{ shortName(d.name) }}
+          {{ tabLabel(d) }}
         </button>
       </div>
       <div v-for="(d, i) in devices" v-show="devIdx === i" :id="`mdpanel-${i}`" :key="d.slug" class="mdpanel" role="tabpanel" :aria-labelledby="`mdtab-${i}`">
@@ -43,6 +43,27 @@
         <p>{{ bi(d.summary) }}</p>
         <NuxtLink class="mdmore" :to="treatmentPath(d.slug)">Learn more <span aria-hidden="true">→</span></NuxtLink>
       </div>
+    </section>
+
+    <!-- 新增 · 皮肤检测（手机和桌面都显示）：点图片或 “About skin analysis” 进皮肤检测的介绍页，下面的横幅打开预约面诊
+         CMS-TODO(home-skin-analysis): 眉题 “Skin analysis”、标题 “Know your skin first”、链接文字、横幅文字写死；
+         名称链接、简介、图片读治疗 gold-skin-analysis 的数据（/treatments），在 CMS 改那张治疗卡片即可 -->
+    <section v-if="skin" id="skin-analysis" class="skinan gut" aria-labelledby="skinanT">
+      <div class="skinan-in">
+        <NuxtLink class="skinan-img" :to="treatmentPath(skin.slug)" tabindex="-1" aria-hidden="true">
+          <img v-if="skin.card?.url" :src="skin.card.url" alt="" loading="lazy" :style="{ objectPosition: skin.card.focus || undefined }" />
+        </NuxtLink>
+        <div class="skinan-copy">
+          <p class="label">Skin analysis</p>
+          <h2 id="skinanT">Know your <em>skin</em> first</h2>
+          <p class="skinan-text">{{ bi(skin.summary) }}</p>
+          <NuxtLink class="skinan-more" :to="treatmentPath(skin.slug)">About skin analysis <span aria-hidden="true">→</span></NuxtLink>
+        </div>
+      </div>
+      <button class="skinan-banner" type="button" @click="book.open()">
+        <span class="skinan-bt">Not sure where to start?</span>
+        <span class="skinan-bb">Book a consultation <span aria-hidden="true">→</span></span>
+      </button>
     </section>
 
     <!-- 2 · 按目标找治疗 -->
@@ -245,18 +266,32 @@ const { bi } = useTx();
 const api = useApi();
 const deps = useContentDeps();
 
-// ---- 手机版 · 主推器械：从全部治疗里挑出这三台，取不到就不显示这一块（不影响首页其它部分） ----
-const DEVICE_SLUGS = ["thermage-flx", "emface", "exion"];
+// ---- 手机版 · 主推器械：从全部治疗里挑出这几个，取不到就不显示这一块（不影响首页其它部分） ----
+// 前三个是指定的：EMFACE、PRF/PRP（对应治疗 Under-Eye Brightening）、微晶瓷（RADIESSE）；
+// 后两个从已经上线的治疗里挑的：Thermage FLX、Exion
+const DEVICE_SLUGS = ["emface", "under-eye-brightening", "radiesse", "thermage-flx", "exion"];
+/** 标签文字（没写的用治疗名称的第一个词） */
+const DEVICE_LABELS: Record<string, string> = {
+  emface: "EMFACE",
+  "under-eye-brightening": "PRF / PRP",
+  radiesse: "RADIESSE",
+  "thermage-flx": "Thermage",
+  exion: "Exion"
+};
 const { data: treatmentList } = await useAsyncData("treatment-list", () => api<TreatmentSummary[]>("/treatments").catch(() => []));
 const devices = computed(() =>
   DEVICE_SLUGS.map(slug => treatmentList.value?.find(t => t.slug === slug)).filter((t): t is TreatmentSummary => !!t)
 );
+// ---- 皮肤检测：读治疗 gold-skin-analysis，取不到就不显示这一块 ----
+const SKIN_SLUG = "gold-skin-analysis";
+const skin = computed(() => treatmentList.value?.find(t => t.slug === SKIN_SLUG) ?? null);
 const devIdx = ref(0);
 // 手机版：Find your treatment 当前展开的目标、到店流程当前展开的步骤（-1 表示都收起），默认展开第一个
 const goalOpen = ref(0);
 const stepOpen = ref(0);
 /** 标签上只放品牌名：去掉 ®™ 和第一个空格之后的部分（“Exion™ Collagen Lift” → “Exion”） */
 const shortName = (name: TreatmentSummary["name"]) => bi(name).replace(/[®™]/g, "").split(" ")[0];
+const tabLabel = (d: TreatmentSummary) => DEVICE_LABELS[d.slug] ?? shortName(d.name);
 /** 标签之间用左右方向键切换 */
 function onDevKey(event: KeyboardEvent) {
   const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
