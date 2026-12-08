@@ -67,34 +67,26 @@
 
 /* ======================================================================
    手机首页 v2（760px 以下；桌面和平板不受影响）
-   顺序：首屏 → 主推器械 → 皮肤检测（新）→ Most loved → Find your treatment → 会员 → About → 到店流程（This season 在手机版里不显示）
+   区块顺序（桌面和手机一致，直接按 HomeView.vue 里的先后排）：首屏 → Most loved → 皮肤检测 → Find your treatment → Membership → About → 到店流程
    字号统一：区块标题 34 / 卡片标题 22 / 小标题 19 / 眉题 10·600·0.22em / 正文 14 / 说明 12.5 / 按钮 10.5·600·0.2em
-   间距：左右 24、区块上下 56。器械、Most loved、Find your treatment、会员、About 各自控制在一屏以内。
+   间距：左右 24、区块上下 56。Most loved、Find your treatment、会员、About 各自控制在一屏以内。
    ====================================================================== */
 .pg-home .mob,
 .pg-home .jpm {
   display: none;
 }
+/* This season 不再显示（桌面和手机都隐藏）。CMS 里的 season 内容没动，要恢复就删掉这一条 */
+.pg-home .promo-sec {
+  display: none;
+}
+/* 从治疗页底部的 “Keep exploring” 跳到首页的 #results、#membership、#experience 时，别被顶部导航挡住 */
+.pg-home section[id] {
+  scroll-margin-top: 72px;
+}
 @media (max-width: 760px) {
   .pg-home .mob {
     display: block;
   }
-
-  /* ---- 顺序：main 变成纵向 flex，用 order 排，不动桌面的 DOM 顺序 ---- */
-  .pg-home main#top {
-    display: flex;
-    flex-direction: column;
-  }
-  .pg-home .hero { order: 1; }
-  .pg-home .mdev { order: 2; }
-  .pg-home .skinan { order: 3; }
-  .pg-home .stars { order: 4; }
-  .pg-home .results { order: 5; }
-  .pg-home .mprime { order: 6; }
-  .pg-home .about3 { order: 7; }
-  .pg-home .journey { order: 8; }
-  /* 手机版首页不放 This season（桌面仍显示） */
-  .pg-home .promo-sec { display: none; }
 
   /* ---- 统一字号 ---- */
   .pg-home .label,
@@ -108,7 +100,6 @@
   .pg-home .about3 .acopy .label {
     color: var(--clay-lt);
   }
-  .pg-home .mdev h2,
   .pg-home .skinan h2,
   .pg-home .mprime h2,
   .pg-home .results h2,
@@ -132,88 +123,6 @@
     padding: 16px 20px;
     font-size: 10.5px;
     letter-spacing: 0.2em;
-  }
-
-  /* ---- 主推器械（新）：圆角胶囊切换三台器械 ---- */
-  .pg-home .mdev {
-    padding: 56px 24px;
-    background: var(--bg);
-  }
-  .pg-home .mdev h2 {
-    margin: 10px 0 20px;
-  }
-  .pg-home .mdtabs {
-    display: flex;
-    gap: 8px;
-    margin: 0 -24px 16px;
-    padding: 0 24px;
-    /* 五个标签一行放不下时可以左右滑动，不换行 */
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .pg-home .mdtabs::-webkit-scrollbar {
-    display: none;
-  }
-  .pg-home .mdtabs button {
-    flex: none;
-    white-space: nowrap;
-    border: 1px solid var(--line);
-    background: transparent;
-    border-radius: 999px;
-    padding: 10px 16px;
-    font: 600 10px/1 var(--sans);
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--fg);
-    cursor: pointer;
-    transition: background 0.25s, color 0.25s, border-color 0.25s;
-  }
-  .pg-home .mdtabs button[aria-selected="true"] {
-    background: var(--cocoa);
-    border-color: var(--cocoa);
-    color: var(--cream);
-  }
-  .pg-home .mdimg {
-    display: block;
-    position: relative;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    background: var(--surface);
-  }
-  .pg-home .mdimg img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-  .pg-home .mdpanel h3 {
-    margin: 16px 0 6px;
-    font-family: var(--serif);
-    font-size: 22px;
-    line-height: 1.15;
-  }
-  .pg-home .mdpanel p {
-    margin: 0 0 14px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: var(--ink);
-    /* 简介最多两行，保证整块在一屏内 */
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-  .pg-home .mdmore {
-    display: inline-block;
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--fg);
-    text-decoration: none;
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 3px;
   }
 
   /* ---- Most loved：方图（88px）+ 名称 + 一句话 + 箭头的列表 ---- */
@@ -449,7 +358,7 @@
     color: var(--muted);
   }
 
-  /* ---- 会员卡片（新） ---- */
+  /* ---- 会员卡片 ---- */
   .pg-home .mprime {
     padding: 56px 24px;
     background: var(--bg);
@@ -698,5 +607,96 @@
   .pg-home .skinan-text {
     font-size: 14px;
     line-height: 1.6;
+  }
+}
+
+/* ======================================================================
+   Membership（桌面）：左图右文，和皮肤检测左右对调，按钮跟在文字下面。
+   手机的样式在上面 760px 以下的块里；这里只管 761px 以上，所以不会和手机互相盖掉。
+   ====================================================================== */
+@media (min-width: 761px) {
+  .pg-home .mprime {
+    background: var(--surface);
+    padding-block: clamp(64px, 8vw, 112px);
+  }
+  .pg-home .mp-in {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  /* 卡片外壳拆开，让图片、文字、按钮直接进上面的网格 */
+  .pg-home .mpcard {
+    display: contents;
+  }
+  .pg-home .mpimg {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    display: block;
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  .pg-home .mpimg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .pg-home .mpcopy {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+  .pg-home .mpcopy h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(40px, 4.2vw, 62px);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  .pg-home .mpcopy h2 a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .pg-home .mpcopy h2 em,
+  .pg-home .mpline em {
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--clay);
+  }
+  .pg-home .mpline {
+    margin: 0;
+    max-width: 40ch;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--ink);
+  }
+  .pg-home .mpprice {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .pg-home .mpprice b {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 34px;
+    color: var(--fg);
+  }
+  .pg-home .mpjoin {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    justify-self: start;
+    margin-top: 28px;
   }
 }
