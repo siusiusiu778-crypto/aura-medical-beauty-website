@@ -67,7 +67,7 @@
 
 /* ======================================================================
    手机首页 v2（760px 以下；桌面和平板不受影响）
-   顺序：首屏 → 主推器械（新）→ Most loved → This season → Find your treatment → 会员（新）→ About → 到店流程
+   顺序：首屏 → 主推器械 → 皮肤检测（新）→ Most loved → Find your treatment → 会员 → About → 到店流程（This season 在手机版里不显示）
    字号统一：区块标题 34 / 卡片标题 22 / 小标题 19 / 眉题 10·600·0.22em / 正文 14 / 说明 12.5 / 按钮 10.5·600·0.2em
    间距：左右 24、区块上下 56。器械、Most loved、Find your treatment、会员、About 各自控制在一屏以内。
    ====================================================================== */
@@ -87,12 +87,14 @@
   }
   .pg-home .hero { order: 1; }
   .pg-home .mdev { order: 2; }
-  .pg-home .stars { order: 3; }
-  .pg-home .promo-sec { order: 4; }
+  .pg-home .skinan { order: 3; }
+  .pg-home .stars { order: 4; }
   .pg-home .results { order: 5; }
   .pg-home .mprime { order: 6; }
   .pg-home .about3 { order: 7; }
   .pg-home .journey { order: 8; }
+  /* 手机版首页不放 This season（桌面仍显示） */
+  .pg-home .promo-sec { display: none; }
 
   /* ---- 统一字号 ---- */
   .pg-home .label,
@@ -107,6 +109,7 @@
     color: var(--clay-lt);
   }
   .pg-home .mdev h2,
+  .pg-home .skinan h2,
   .pg-home .mprime h2,
   .pg-home .results h2,
   .pg-home .promo-sec h2,
@@ -142,9 +145,18 @@
   .pg-home .mdtabs {
     display: flex;
     gap: 8px;
-    margin-bottom: 16px;
+    margin: 0 -24px 16px;
+    padding: 0 24px;
+    /* 五个标签一行放不下时可以左右滑动，不换行 */
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .pg-home .mdtabs::-webkit-scrollbar {
+    display: none;
   }
   .pg-home .mdtabs button {
+    flex: none;
+    white-space: nowrap;
     border: 1px solid var(--line);
     background: transparent;
     border-radius: 999px;
@@ -598,5 +610,135 @@
   }
   .pg-home .about3 .values::-webkit-scrollbar {
     display: none;
+  }
+}
+
+/* ======================================================================
+   皮肤检测（新增，手机和桌面都显示）：图片 + 文字，下面一条横幅打开预约面诊
+   ====================================================================== */
+.pg-home .skinan {
+  background: var(--bg);
+  padding-block: clamp(56px, 7vw, 100px);
+}
+.pg-home .skinan-in {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.pg-home .skinan-img {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--surface);
+}
+.pg-home .skinan-img img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pg-home .skinan-copy {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+.pg-home .skinan h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(40px, 4.2vw, 62px);
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+}
+.pg-home .skinan h2 em {
+  font-style: italic;
+  color: var(--clay);
+}
+.pg-home .skinan-text {
+  margin: 0;
+  max-width: 40ch;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+.pg-home .skinan-more {
+  display: inline-block;
+  margin-top: 4px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--fg);
+  transition: color 0.3s;
+}
+.pg-home .skinan-more:hover {
+  color: var(--clay);
+}
+/* 横幅：整条是一个按钮，打开预约（有购物车先看购物车，没有就直接进预约系统） */
+.pg-home .skinan-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  max-width: 1240px;
+  margin: clamp(28px, 4vw, 48px) auto 0;
+  padding: 24px clamp(22px, 3vw, 40px);
+  border: 0;
+  background: var(--cocoa);
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.pg-home .skinan-banner:hover {
+  background: #3a2b25;
+}
+.pg-home .skinan-bt {
+  font-family: var(--serif);
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.15;
+}
+.pg-home .skinan-bb {
+  flex: none;
+  padding-bottom: 5px;
+  border-bottom: 1px solid currentColor;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .pg-home .skinan {
+    padding-block: 56px;
+  }
+  /* 手机版标题统一 34px（上面桌面的字号写在后面，会盖掉前面统一字号那一组，所以这里再写一次） */
+  .pg-home .skinan h2 {
+    font-size: 34px;
+    line-height: 1.05;
+  }
+  .pg-home .skinan-in {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .pg-home .skinan-text {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .pg-home .skinan-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    margin-top: 24px;
+    padding: 22px 24px;
   }
 }
