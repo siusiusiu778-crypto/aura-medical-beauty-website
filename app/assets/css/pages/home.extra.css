@@ -67,9 +67,9 @@
 
 /* ======================================================================
    手机首页 v2（760px 以下；桌面和平板不受影响）
-   区块顺序（桌面和手机一致，直接按 HomeView.vue 里的先后排）：首屏 → Most loved → 皮肤检测 → Find your treatment → Membership → About → 到店流程
+   区块顺序（桌面和手机一致，直接按 HomeView.vue 里的先后排）：首屏 → 主推器械 → Most loved（主推项目）→ Find your treatment → Membership → About → 到店流程
    字号统一：区块标题 34 / 卡片标题 22 / 小标题 19 / 眉题 10·600·0.22em / 正文 14 / 说明 12.5 / 按钮 10.5·600·0.2em
-   间距：左右 24、区块上下 56。Most loved、Find your treatment、会员、About 各自控制在一屏以内。
+   间距：左右 24、区块上下 56。主推器械、Most loved、Find your treatment、会员、About 各自控制在一屏以内。
    ====================================================================== */
 .pg-home .mob,
 .pg-home .jpm {
@@ -100,7 +100,7 @@
   .pg-home .about3 .acopy .label {
     color: var(--clay-lt);
   }
-  .pg-home .skinan h2,
+  .pg-home .devs h2,
   .pg-home .mprime h2,
   .pg-home .results h2,
   .pg-home .promo-sec h2,
@@ -523,95 +523,117 @@
 }
 
 /* ======================================================================
-   皮肤检测（新增，手机和桌面都显示）：图片 + 文字，点进皮肤检测的介绍页
+   主推器械（新增，桌面和手机都显示）：四张卡片，桌面一排四个、手机 2×2。
+   卡片样子和 Most loved 的方图卡一致（编号 · 名称 · 一句话），标题区直接用 home.css 里的 .shead。
    ====================================================================== */
-.pg-home .skinan {
-  background: var(--bg);
-  padding-block: clamp(56px, 7vw, 100px);
+.pg-home .devs {
+  background: var(--surface);
+  padding-block: clamp(64px, 8vw, 112px);
 }
-.pg-home .skinan-in {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-  gap: clamp(28px, 5vw, 80px);
-  align-items: center;
+.pg-home .devs-in {
   max-width: 1240px;
   margin: 0 auto;
 }
-.pg-home .skinan-img {
-  display: block;
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: hidden;
-  background: var(--surface);
+.pg-home .devs .shead {
+  margin-bottom: clamp(32px, 4vw, 56px);
 }
-.pg-home .skinan-img img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.pg-home .skinan-copy {
-  display: grid;
-  gap: 14px;
-  justify-items: start;
-}
-.pg-home .skinan h2 {
-  margin: 0;
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(40px, 4.2vw, 62px);
-  line-height: 1.02;
-  letter-spacing: -0.01em;
-}
-.pg-home .skinan h2 em {
+.pg-home .devs .shead h2 em {
   font-style: italic;
   color: var(--clay);
 }
-.pg-home .skinan-text {
-  margin: 0;
-  max-width: 40ch;
-  font-size: 16px;
-  line-height: 1.75;
+.pg-home .devgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(14px, 2.2vw, 32px);
+}
+.pg-home .dev {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+  text-decoration: none;
   color: var(--ink);
 }
-.pg-home .skinan-more {
-  display: inline-block;
-  margin-top: 4px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid currentColor;
-  font-size: 11px;
+.pg-home .dev .ph {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 16px;
+  background: var(--bg);
+}
+.pg-home .dev:hover .ph img {
+  transform: scale(1.05);
+}
+.pg-home .dev .no {
+  margin-bottom: 2px;
+  font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--fg);
-  transition: color 0.3s;
-}
-.pg-home .skinan-more:hover {
   color: var(--clay);
 }
+.pg-home .dev h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(23px, 2vw, 30px);
+  line-height: 1.15;
+  transition: color 0.5s;
+}
+.pg-home .dev:hover h3 {
+  font-style: italic;
+  color: var(--clay);
+}
+.pg-home .dev .effect {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+  /* 简介最多两行，四张卡片高度一致 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@media (max-width: 900px) {
+  .pg-home .devgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 36px;
+  }
+}
 @media (max-width: 760px) {
-  .pg-home .skinan {
+  .pg-home .devs {
     padding-block: 56px;
   }
-  /* 手机版标题统一 34px（上面桌面的字号写在后面，会盖掉前面统一字号那一组，所以这里再写一次） */
-  .pg-home .skinan h2 {
-    font-size: 34px;
-    line-height: 1.05;
+  .pg-home .devs .shead {
+    margin-bottom: 20px;
   }
-  .pg-home .skinan-in {
-    grid-template-columns: 1fr;
-    gap: 20px;
+  .pg-home .devgrid {
+    column-gap: 16px;
+    row-gap: 28px;
   }
-  .pg-home .skinan-text {
-    font-size: 14px;
-    line-height: 1.6;
+  .pg-home .dev .ph {
+    margin-bottom: 10px;
+  }
+  .pg-home .dev h3 {
+    font-size: 19px;
+  }
+  .pg-home .dev .effect {
+    font-size: 12.5px;
+  }
+}
+
+/* Most loved 只有三张卡片时（一屏放得下，不横向滚动）：桌面三列居中 */
+@media (min-width: 901px) {
+  .pg-home .stars.few .track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 960px;
+    margin-inline: auto;
   }
 }
 
 /* ======================================================================
-   Membership（桌面）：左图右文，和皮肤检测左右对调，按钮跟在文字下面。
+   Membership（桌面）：左图右文，按钮跟在文字下面。
    手机的样式在上面 760px 以下的块里；这里只管 761px 以上，所以不会和手机互相盖掉。
    ====================================================================== */
 @media (min-width: 761px) {
