@@ -20,7 +20,8 @@
     <!-- 1 · 主推器械（桌面四列、手机 2×2）：AURA 检测仪、海菲秀、热玛吉、Emface。点卡片进对应治疗页。
          CMS-TODO(home-devices): 眉题 “Signature technology”、标题 “Our signature devices”、四台器械的选择和顺序（DEVICE_SLUGS）写死：
          Gold Skin Analysis（AURA 检测仪）、HydraFacial®（海菲秀）、Thermage® FLX（热玛吉）、EMFACE®；
-         EMFACE、Thermage 沿用 CMS 首页 Most loved 里已有的名称、一句话和图片；另外两台（检测仪、海菲秀）读治疗卡片的名称、简介、图片 -->
+         EMFACE、Thermage 沿用 CMS 首页 Most loved 里已有的名称和一句话；图片：Thermage 沿用 CMS，EMFACE 单独写死一张（app/assets/img/home/emface-device.jpg）；
+         另外两台（检测仪、海菲秀）读治疗卡片的名称、简介、图片 -->
     <section v-if="deviceCards.length" id="devices" class="devs gut" aria-labelledby="devsT">
       <div class="devs-in">
         <div class="shead">
@@ -29,7 +30,11 @@
         </div>
         <div class="devgrid">
           <NuxtLink v-for="(d, i) in deviceCards" :key="d.slug" class="dev rv" :style="{ '--d': `${(i * 0.1).toFixed(1)}s` }" :to="treatmentPath(d.slug)">
-            <span class="ph"><img v-if="d.image" :src="d.image" :alt="d.alt" loading="lazy" :style="{ objectPosition: d.focus }" /></span>
+            <span class="ph">
+              <!-- EMFACE 在这里单独用一张图（和 Most loved 里的不同）：写死，CMS-TODO(home-devices-emface) -->
+              <img v-if="d.slug === 'emface'" src="~/assets/img/home/emface-device.jpg" alt="" loading="lazy" style="object-position: 50% 40%" />
+              <img v-else-if="d.image" :src="d.image" :alt="d.alt" loading="lazy" :style="{ objectPosition: d.focus }" />
+            </span>
             <span class="no">{{ String(i + 1).padStart(2, "0") }}</span>
             <h3>{{ d.name }}</h3>
             <p class="effect">{{ d.effect }}</p>
