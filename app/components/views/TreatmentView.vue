@@ -176,6 +176,27 @@
         <a class="btn rv" style="--d: 0.2s" href="#book" role="button" @click.prevent="book.open()">{{ c("closing.cta") }}</a>
       </div>
     </section>
+
+    <!-- 页面底部引导：从首页 Most loved 点进来的人，按 Find your treatment → Membership → About AURA → AURA Experience 的顺序往下逛。所有治疗页共用。
+         CMS-TODO(treatment-next): 眉题 “Keep exploring”、标题 “Where to go next”、四个名称、一句话和链接（NEXT_STEPS）写死 -->
+    <section id="next" class="tsec nextsteps" aria-labelledby="nextT">
+      <div class="wrap">
+        <div class="head rv">
+          <p class="eyebrow">Keep exploring</p>
+          <h2 id="nextT">Where to go <em>next</em></h2>
+        </div>
+        <ol class="nsteps">
+          <li v-for="(step, i) in NEXT_STEPS" :key="step.name" class="rv" :style="{ '--d': `${(i * 0.08).toFixed(2)}s` }">
+            <NuxtLink :to="step.to">
+              <span class="k" aria-hidden="true">{{ String(i + 1).padStart(2, "0") }}</span>
+              <h3>{{ step.name }}</h3>
+              <p>{{ step.text }}</p>
+              <span class="go" aria-hidden="true">→</span>
+            </NuxtLink>
+          </li>
+        </ol>
+      </div>
+    </section>
   </main>
 </template>
 
@@ -196,6 +217,15 @@ const box = useBookBox(
   () => "Complimentary Consultation",
   () => entity.value.slug
 );
+
+// 页面底部 “Keep exploring” 的四步。首页的 #results（Find your treatment）和 #experience（到店流程）是页内锚点，
+// 用 NuxtLink 的 path + hash，部署在子目录时前缀会自动补上。
+const NEXT_STEPS = [
+  { name: "Find your treatment", text: "Start from the result you want and see what fits.", to: { path: "/", hash: "#results" } },
+  { name: "Membership", text: "Ongoing care, planned around you.", to: "/membership" },
+  { name: "About AURA", text: "Our approach, and the standards behind every visit.", to: "/about" },
+  { name: "AURA Experience", text: "How a visit works, from consultation onward.", to: { path: "/", hash: "#experience" } }
+];
 
 // 手机版「适合人群」当前显示哪一列
 const fitTab = ref<"yes" | "no">("yes");

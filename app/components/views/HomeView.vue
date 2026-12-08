@@ -13,39 +13,38 @@
       </div>
     </section>
 
-    <!-- 手机版专用 · 主推器械（只在 760px 以下显示，桌面不变）
-         CMS-TODO(home-devices): 眉题 “Signature technology”、标题 “Our signature devices”、按钮 “Learn more” 和五个主推项目的选择、标签（DEVICE_SLUGS、DEVICE_LABELS）写死；
-         名称、简介、图片读治疗数据（/treatments），在 CMS 改治疗卡片即可 -->
-    <section v-if="devices.length" class="mdev mob" aria-labelledby="mdevT">
-      <p class="label">Signature technology</p>
-      <h2 id="mdevT">Our signature <em>devices</em></h2>
-      <div class="mdtabs" role="tablist" aria-label="Devices">
-        <button
-          v-for="(d, i) in devices"
-          :id="`mdtab-${i}`"
-          :key="d.slug"
-          type="button"
-          role="tab"
-          :aria-selected="devIdx === i ? 'true' : 'false'"
-          :aria-controls="`mdpanel-${i}`"
-          :tabindex="devIdx === i ? 0 : -1"
-          @click="devIdx = i"
-          @keydown="onDevKey"
-        >
-          {{ tabLabel(d) }}
-        </button>
-      </div>
-      <div v-for="(d, i) in devices" v-show="devIdx === i" :id="`mdpanel-${i}`" :key="d.slug" class="mdpanel" role="tabpanel" :aria-labelledby="`mdtab-${i}`">
-        <NuxtLink class="mdimg" :to="treatmentPath(d.slug)" tabindex="-1" aria-hidden="true">
-          <img v-if="d.card?.url" :src="d.card.url" alt="" loading="lazy" :style="{ objectPosition: d.card.focus || undefined }" />
-        </NuxtLink>
-        <h3>{{ bi(d.name) }}</h3>
-        <p>{{ bi(d.summary) }}</p>
-        <NuxtLink class="mdmore" :to="treatmentPath(d.slug)">Learn more <span aria-hidden="true">→</span></NuxtLink>
+    <!-- 页面顺序（桌面和手机一致）：首屏 → Most loved → 皮肤检测 → Find your treatment → Membership → About → 到店流程。
+         从 Most loved 点进治疗页后，治疗页底部的 “Keep exploring” 按同样的顺序引导（Find your treatment → Membership → About → Experience）。
+         This season 在桌面和手机都不显示（CMS 里的内容保留，见 home.extra.css）。 -->
+
+    <!-- 2 · 最受欢迎 = 主推项目（桌面端固定住，随滚动横向移动）
+         CMS-TODO(home-stars): 主推项目的选择和顺序（STAR_SLUGS）写死：EMFACE、PRF/PRP、RADIESSE、Thermage FLX、Botox & Xeomin、Rejuran；
+         CMS 首页里已有的项目沿用 CMS 的名称、一句话和图片，CMS 里没有的两项（PRF/PRP、RADIESSE）名称和一句话写死、图片读治疗卡片 -->
+    <section v-if="on('stars')" id="stars" ref="starsEl" class="stars" :aria-label="c('stars.title')">
+      <div class="pin">
+        <div class="shead gut">
+          <p class="label rv">{{ c("stars.label") }}</p>
+          <h2 class="rv" style="--d: 0.08s" v-html="ch('stars.title')" />
+        </div>
+        <div class="sview gut">
+          <div class="wrap2">
+            <div id="starTrack" ref="trackEl" class="track">
+              <NuxtLink v-for="(card, i) in starCards" :key="card.slug" class="star rv" :style="{ '--d': `${(i * 0.1).toFixed(1)}s` }" :to="treatmentPath(card.slug)">
+                <span class="ph"><img :src="card.image" :alt="card.alt" loading="lazy" :style="{ objectPosition: card.focus }" /></span>
+                <span class="no">{{ String(i + 1).padStart(2, "0") }}</span>
+                <h3>{{ card.name }}</h3>
+                <p class="effect">{{ card.effect }}</p>
+              </NuxtLink>
+            </div>
+            <div class="sprog" aria-hidden="true">
+              <span>01</span><i><b ref="fillEl" /></i><span>{{ String(starCards.length).padStart(2, "0") }}</span>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 新增 · 皮肤检测（手机和桌面都显示）：点图片或 “About skin analysis” 进皮肤检测的介绍页（预约在介绍页里）面诊
+    <!-- 3 · 皮肤检测（手机和桌面都显示）：点图片或 “About skin analysis” 进皮肤检测的介绍页（预约在介绍页里）面诊
          CMS-TODO(home-skin-analysis): 眉题 “Skin analysis”、标题 “Know your skin first”、链接文字写死；
          名称链接、简介、图片读治疗 gold-skin-analysis 的数据（/treatments），在 CMS 改那张治疗卡片即可 -->
     <section v-if="skin" id="skin-analysis" class="skinan gut" aria-labelledby="skinanT">
@@ -62,7 +61,7 @@
       </div>
     </section>
 
-    <!-- 2 · 按目标找治疗 -->
+    <!-- 4 · 按目标找治疗 -->
     <section v-if="on('results')" id="results" class="results">
       <div class="wrap stage">
         <div class="head">
@@ -119,26 +118,28 @@
       </div>
     </section>
 
-    <!-- 手机版专用 · 会员卡片（只在 760px 以下显示）。内容读 Membership 页面的首屏（名称、简介、价格、按钮），改那边这里跟着变；
+    <!-- 5 · 会员（桌面和手机都显示）。内容读 Membership 页面的首屏（名称、简介、价格、按钮），改那边这里跟着变；
          CMS-TODO(home-prime): 眉题 “Membership” 和四人合照（app/assets/img/home/prime-faces.webp）写死 -->
-    <section v-if="prime" class="mprime mob" aria-labelledby="mprimeT">
-      <div class="mpcard">
-        <NuxtLink class="mpimg" to="/membership" tabindex="-1" aria-hidden="true">
-          <img src="~/assets/img/home/prime-faces.webp" alt="" loading="lazy" />
-        </NuxtLink>
-        <div class="mpcopy">
-          <p class="label">Membership</p>
-          <h2 id="mprimeT">
-            <NuxtLink to="/membership"><template v-for="i in prime.list('hero.titleLines')" :key="i"><template v-if="i">{{ " " }}</template><span v-html="prime.ch(`hero.titleLines.${i}`)" /></template></NuxtLink>
-          </h2>
-          <p class="mpline" v-html="prime.ch('hero.tagline')" />
-          <p class="mpprice"><b>{{ prime.c("hero.price.amount") }}</b> {{ prime.c("hero.price.unit") }}</p>
+    <section v-if="prime" id="membership" class="mprime gut" aria-labelledby="mprimeT">
+      <div class="mp-in">
+        <div class="mpcard">
+          <NuxtLink class="mpimg" to="/membership" tabindex="-1" aria-hidden="true">
+            <img src="~/assets/img/home/prime-faces.webp" alt="" loading="lazy" />
+          </NuxtLink>
+          <div class="mpcopy">
+            <p class="label">Membership</p>
+            <h2 id="mprimeT">
+              <NuxtLink to="/membership"><template v-for="i in prime.list('hero.titleLines')" :key="i"><template v-if="i">{{ " " }}</template><span v-html="prime.ch(`hero.titleLines.${i}`)" /></template></NuxtLink>
+            </h2>
+            <p class="mpline" v-html="prime.ch('hero.tagline')" />
+            <p class="mpprice"><b>{{ prime.c("hero.price.amount") }}</b> {{ prime.c("hero.price.unit") }}</p>
+          </div>
         </div>
+        <button class="btn btn-solid btn-lg mpjoin" type="button" @click="book.open({ preset: prime.raw<string>('hero.join.bookPreset') })">{{ prime.c("hero.join.label") }}</button>
       </div>
-      <button class="btn btn-solid btn-lg mpjoin" type="button" @click="book.open({ preset: prime.raw<string>('hero.join.bookPreset') })">{{ prime.c("hero.join.label") }}</button>
     </section>
 
-    <!-- 3 · 本季专题 -->
+    <!-- 本季专题：按现在的页面设计不再显示（CSS 里 display:none），CMS 里的 season 内容原样保留；要恢复删掉 home.extra.css 里对应一条即可 -->
     <section v-if="on('season')" id="season" class="promo-sec gut" :aria-label="c('season.label')">
       <div class="promo-in">
         <div class="ph promo-img rv-img">
@@ -162,34 +163,7 @@
       </div>
     </section>
 
-    <!-- 4 · 最受欢迎 = 主推项目（桌面端固定住，随滚动横向移动）
-         CMS-TODO(home-stars): 主推项目的选择和顺序（STAR_SLUGS）写死：EMFACE、PRF/PRP、RADIESSE、Thermage FLX、Botox & Xeomin、Rejuran；
-         CMS 首页里已有的项目沿用 CMS 的名称、一句话和图片，CMS 里没有的两项（PRF/PRP、RADIESSE）名称和一句话写死、图片读治疗卡片 -->
-    <section v-if="on('stars')" id="stars" ref="starsEl" class="stars" :aria-label="c('stars.title')">
-      <div class="pin">
-        <div class="shead gut">
-          <p class="label rv">{{ c("stars.label") }}</p>
-          <h2 class="rv" style="--d: 0.08s" v-html="ch('stars.title')" />
-        </div>
-        <div class="sview gut">
-          <div class="wrap2">
-            <div id="starTrack" ref="trackEl" class="track">
-              <NuxtLink v-for="(card, i) in starCards" :key="card.slug" class="star rv" :style="{ '--d': `${(i * 0.1).toFixed(1)}s` }" :to="treatmentPath(card.slug)">
-                <span class="ph"><img :src="card.image" :alt="card.alt" loading="lazy" :style="{ objectPosition: card.focus }" /></span>
-                <span class="no">{{ String(i + 1).padStart(2, "0") }}</span>
-                <h3>{{ card.name }}</h3>
-                <p class="effect">{{ card.effect }}</p>
-              </NuxtLink>
-            </div>
-            <div class="sprog" aria-hidden="true">
-              <span>01</span><i><b ref="fillEl" /></i><span>{{ String(starCards.length).padStart(2, "0") }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5 · 关于 -->
+    <!-- 6 · 关于 -->
     <section v-if="on('about')" id="about" class="about3" :aria-label="c('about.label')">
       <div class="asplit">
         <div class="ph aimg rv-img"><img :src="img('about.image')" :alt="alt('about.image')" :style="{ objectPosition: focus('about.image') }" /></div>
@@ -215,7 +189,7 @@
       </div>
     </section>
 
-    <!-- 6 · 到店流程 -->
+    <!-- 7 · 到店流程 -->
     <section v-if="on('experience')" id="experience" class="journey gut" :aria-label="c('experience.title')">
       <div class="jin">
         <div class="head">
@@ -264,42 +238,15 @@ const { bi } = useTx();
 const api = useApi();
 const deps = useContentDeps();
 
-// ---- 手机版 · 主推器械：从全部治疗里挑出这几个，取不到就不显示这一块（不影响首页其它部分） ----
-// 前三个是指定的：EMFACE、PRF/PRP（对应治疗 Under-Eye Brightening）、微晶瓷（RADIESSE）；
-// 后两个从已经上线的治疗里挑的：Thermage FLX、Exion
-const DEVICE_SLUGS = ["emface", "under-eye-brightening", "radiesse", "thermage-flx", "exion"];
-/** 标签文字（没写的用治疗名称的第一个词） */
-const DEVICE_LABELS: Record<string, string> = {
-  emface: "EMFACE",
-  "under-eye-brightening": "PRF / PRP",
-  radiesse: "RADIESSE",
-  "thermage-flx": "Thermage",
-  exion: "Exion"
-};
 const { data: treatmentList } = await useAsyncData("treatment-list", () => api<TreatmentSummary[]>("/treatments").catch(() => []));
-const devices = computed(() =>
-  DEVICE_SLUGS.map(slug => treatmentList.value?.find(t => t.slug === slug)).filter((t): t is TreatmentSummary => !!t)
-);
 // ---- 皮肤检测：读治疗 gold-skin-analysis，取不到就不显示这一块 ----
 const SKIN_SLUG = "gold-skin-analysis";
 const skin = computed(() => treatmentList.value?.find(t => t.slug === SKIN_SLUG) ?? null);
-const devIdx = ref(0);
 // 手机版：Find your treatment 当前展开的目标、到店流程当前展开的步骤（-1 表示都收起），默认展开第一个
 const goalOpen = ref(0);
 const stepOpen = ref(0);
-/** 标签上只放品牌名：去掉 ®™ 和第一个空格之后的部分（“Exion™ Collagen Lift” → “Exion”） */
-const shortName = (name: TreatmentSummary["name"]) => bi(name).replace(/[®™]/g, "").split(" ")[0];
-const tabLabel = (d: TreatmentSummary) => DEVICE_LABELS[d.slug] ?? shortName(d.name);
-/** 标签之间用左右方向键切换 */
-function onDevKey(event: KeyboardEvent) {
-  const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-  if (!step) return;
-  event.preventDefault();
-  devIdx.value = (devIdx.value + step + devices.value.length) % devices.value.length;
-  (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLElement>("[role=tab]")[devIdx.value]?.focus();
-}
 
-// ---- 手机版 · 会员卡片：读 Membership 页面内容；取不到就不显示 ----
+// ---- 会员区块：读 Membership 页面内容；取不到就不显示 ----
 const { data: primePage } = await useAsyncData("home:prime", () => api<PageContent>("/pages/membership").catch(() => null));
 const prime = primePage.value
   ? useContentReader(
