@@ -219,3 +219,16 @@
 #site-header .mnfoot .mbook {
   color: #fbf4ef;
 }
+
+/* 手机版：顶部品牌栏（Logo、账户、菜单）随页面滚动时固定在屏幕顶部 */
+@media (max-width: 760px) {
+  #site-header {
+    position: sticky;
+    top: 0;
+    z-index: 85;
+  }
+  #site-header .brandrow {
+    padding-top: env(safe-area-inset-top, 0px);
+    border-bottom: 1px solid var(--nb-line);
+  }
+}

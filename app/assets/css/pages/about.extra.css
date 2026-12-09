@@ -394,3 +394,76 @@
     font-size: 22px;
   }
 }
+
+/* ======================================================================
+   手机版第二轮（760px 以下）
+   ====================================================================== */
+@media (max-width: 760px) {
+  /* 品牌方块：每块一样高，名字字号略小，单数时最后一块占整行，看起来更平均 */
+  .pg-about .brands tbody {
+    grid-auto-rows: 1fr;
+  }
+  .pg-about .brands tr {
+    align-content: space-between;
+    min-height: 96px;
+  }
+  .pg-about .brands td:first-child {
+    font-size: 16px;
+  }
+  .pg-about .brands tr:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* 图片拼贴：上面一张大图；下面左边嘴唇（扁一些）、下面放那句斜体短句，右边脖子那张竖图跨两行。
+     图与图之间横竖都是 8px */
+  .pg-about .aes {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 8px;
+    row-gap: 8px;
+  }
+  .pg-about .aes .t1 {
+    grid-column: 1 / 13;
+    grid-row: 1;
+  }
+  .pg-about .aes .p1 {
+    grid-column: 1 / 13;
+    grid-row: 2;
+  }
+  .pg-about .aes .p2 {
+    grid-column: 1 / 8;
+    grid-row: 3;
+    align-self: start;
+    aspect-ratio: 16 / 10;
+  }
+  .pg-about .aes .p3 {
+    grid-column: 8 / 13;
+    grid-row: 3 / 5;
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 200px;
+  }
+  .pg-about .aes .side .q {
+    grid-column: 1 / 8;
+    grid-row: 4;
+    align-self: end;
+    justify-self: start;
+    margin: 0;
+    padding: 8px 0 0;
+    text-align: left;
+    font-size: 22px;
+    line-height: 1.2;
+  }
+
+  /* 结尾：标题和按钮居中，正文不显示 */
+  .pg-about .closing .cgrid {
+    justify-items: center;
+    text-align: center;
+  }
+  .pg-about .closing h2 {
+    max-width: none;
+    margin-inline: auto;
+  }
+  .pg-about .closing .cgrid p {
+    display: none;
+  }
+}

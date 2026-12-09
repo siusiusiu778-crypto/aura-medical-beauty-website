@@ -418,3 +418,27 @@
     margin: 0;
   }
 }
+
+/* ======================================================================
+   手机版第二轮（760px 以下）
+   ====================================================================== */
+@media (max-width: 760px) {
+  /* 首屏特点：一行一个时不需要字与字之间的竖线分隔；左边不留缩进（脚本缩字号时会写行内 padding，这里压住） */
+  .pg-treatment .thero2 .chips > span::before,
+  .pg-treatment .thero2 .chips > span + span::before {
+    content: none;
+    display: none;
+  }
+  .pg-treatment .thero2 .chips > span {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  /* How it works：图片多数接近正方形，标记（虚线、圆点）常在图片边缘；改成方形框，整张露出来不被裁掉 */
+  .pg-treatment .bcards.photo .bimg {
+    aspect-ratio: 1 / 1;
+  }
+  /* 页面底部 Keep exploring 手机上不显示 */
+  .pg-treatment .nextsteps {
+    display: none;
+  }
+}
