@@ -51,6 +51,7 @@
 
 <script setup lang="ts">
 import "~/assets/css/pages/goal.css";
+import "~/assets/css/pages/goal.extra.css";
 
 const props = defineProps<{ ctx: Awaited<ReturnType<typeof useGoal>> }>();
 const { c, ch, img, alt, focus, raw, list, on } = props.ctx;

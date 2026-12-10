@@ -20,7 +20,7 @@
     <!-- 1 · 主推器械（桌面四列、手机 2×2）：AURA 检测仪、海菲秀、热玛吉、Emface。点卡片进对应治疗页。
          CMS-TODO(home-devices): 眉题 “Signature technology”、标题 “Our signature devices”、四台器械的选择和顺序（DEVICE_SLUGS）写死：
          Gold Skin Analysis（AURA 检测仪）、HydraFacial®（海菲秀）、Thermage® FLX（热玛吉）、EMFACE®；
-         EMFACE、Thermage 沿用 CMS 首页 Most loved 里已有的名称和一句话；图片：Thermage 沿用 CMS，EMFACE 单独写死一张（app/assets/img/home/emface-device.jpg）；
+         EMFACE、Thermage 沿用 CMS 首页 Most loved 里已有的名称和一句话；图片：Thermage 沿用 CMS，EMFACE 单独写死一张能看到治疗贴片的（app/assets/img/home/emface-device.jpg）；
          另外两台（检测仪、海菲秀）读治疗卡片的名称、简介、图片 -->
     <section v-if="deviceCards.length" id="devices" class="devs gut" aria-labelledby="devsT">
       <div class="devs-in">
@@ -31,7 +31,7 @@
         <div class="devgrid">
           <NuxtLink v-for="(d, i) in deviceCards" :key="d.slug" class="dev rv" :style="{ '--d': `${(i * 0.1).toFixed(1)}s` }" :to="treatmentPath(d.slug)">
             <span class="ph">
-              <!-- EMFACE 在这里单独用一张图（和 Most loved 里的不同）：写死，CMS-TODO(home-devices-emface) -->
+              <!-- EMFACE 在这里单独用一张图（和 Most loved 里的不同，能看到治疗贴片）：写死，CMS-TODO(home-devices-emface) -->
               <img v-if="d.slug === 'emface'" src="~/assets/img/home/emface-device.jpg" alt="" loading="lazy" style="object-position: 50% 40%" />
               <img v-else-if="d.image" :src="d.image" :alt="d.alt" loading="lazy" :style="{ objectPosition: d.focus }" />
             </span>
@@ -96,13 +96,12 @@
           </NuxtLink>
         </div>
         <!-- 手机版：按目标找治疗改成手风琴（760px 以下显示，桌面仍是上面的图片网格）。
-             点加号展开，一次只展开一个；展开后点图片或名称进入目标页 -->
+             点名称或加号展开，一次只展开一个；名称和图片不跳转，下面每个项目是一个按钮，点进对应的治疗页；手机上没有进目标页的入口 -->
         <div class="mgoals mob">
           <div v-for="i in list('results.items')" :key="i" class="mg" :class="{ open: goalOpen === i }">
             <div class="mghd">
               <span class="mgno" aria-hidden="true">{{ String(i + 1).padStart(2, "0") }}</span>
-              <NuxtLink v-if="goalOpen === i" class="mgname" :to="goalPath(raw<string>(`results.items.${i}.goal`) ?? '')">{{ c(`results.items.${i}.name`) }}</NuxtLink>
-              <button v-else type="button" class="mgname" tabindex="-1" @click="goalOpen = i">{{ c(`results.items.${i}.name`) }}</button>
+              <button type="button" class="mgname" tabindex="-1" @click="goalOpen = goalOpen === i ? -1 : i">{{ c(`results.items.${i}.name`) }}</button>
               <button
                 type="button"
                 class="mgpm"
@@ -116,10 +115,14 @@
             </div>
             <div :id="`mg-${i}`" class="mgbody">
               <div class="mgin">
-                <NuxtLink class="mgimg" :to="goalPath(raw<string>(`results.items.${i}.goal`) ?? '')" tabindex="-1" aria-hidden="true">
+                <span class="mgimg" aria-hidden="true">
                   <img :src="img(`results.items.${i}.image`)" alt="" loading="lazy" :style="{ objectPosition: focus(`results.items.${i}.image`) }" />
-                </NuxtLink>
-                <p class="mgitems">{{ list(`results.items.${i}.bullets`).map(b => c(`results.items.${i}.bullets.${b}`)).join(" · ") }}</p>
+                </span>
+                <ul class="mglinks">
+                  <li v-for="link in goalLinks(i)" :key="link.label">
+                    <NuxtLink :to="link.to">{{ link.label }}<span aria-hidden="true">→</span></NuxtLink>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
@@ -238,6 +241,8 @@ import "~/assets/css/pages/home.css";
 import "~/assets/css/pages/home.extra.css";
 
 import type { PageContent, TreatmentSummary } from "~~/shared/types/api";
+import radiesseStar from "~/assets/img/home/radiesse-star.webp";
+import prfStar from "~/assets/img/home/prf-star.jpg";
 
 const props = defineProps<{ ctx: Awaited<ReturnType<typeof usePageContent>> }>();
 const { c, ch, img, alt, focus, raw, list, on } = props.ctx;
@@ -253,6 +258,40 @@ const { data: treatmentList } = await useAsyncData("treatment-list", () => api<T
 const DEVICE_SLUGS = ["gold-skin-analysis", "hydrafacial", "thermage-flx", "emface"];
 // 手机版：Find your treatment 当前展开的目标、到店流程当前展开的步骤（-1 表示都收起），默认展开第一个
 const goalOpen = ref(0);
+
+// CMS-TODO(home-goal-links): 手机版 Find your treatment 展开后，每个项目按钮对应的治疗页（CMS 里这些项目只有文字，没有链接）。
+// 一项对应多个治疗时（如 Chin & Jawline）进第一个；"Sculptra® · RADIESSE®" 这种用 · 隔开的拆成两个按钮；
+// 找不到对应治疗的项目不显示（手机上不再进目标页）。将来 CMS 里给每个项目加一个 treatment 字段后改成读 CMS。
+const GOAL_LINK_SLUGS: Record<string, string> = {
+  "Thermage® FLX": "thermage-flx",
+  "EMFACE®": "emface",
+  "Exion™ Collagen Lift": "exion",
+  "Chin & Jawline": "chin-balance",
+  "Under-Eye & Temples": "under-eye-hollows",
+  "Lips & Nose": "lip-volume",
+  "Sculptra®": "sculptra",
+  "RADIESSE®": "radiesse",
+  "Botox® & Xeomin®": "botox-xeomin",
+  "Botox® Brow Lift": "botox-brow-lift",
+  "Jaw Slimming": "jaw-slimming",
+  "Double Chin": "kybella",
+  "Gold Skin Analysis": "gold-skin-analysis",
+  "HydraFacial®": "hydrafacial",
+  "Gold RF Microneedling": "gold-rf-microneedling",
+  "BBL™ Photofacial": "bbl-photofacial",
+  "Rejuran®": "rejuran",
+  "SKINVIVE™": "skinvive",
+  "Neck & Scalp": "neck-hydration",
+  "Body Sculpt": "body-sculpt",
+  "Trap Tox": "trap-tox"
+};
+function goalLinks(i: number) {
+  return list(`results.items.${i}.bullets`)
+    .flatMap(b => bi(raw<{ en?: string; zh?: string }>(`results.items.${i}.bullets.${b}`)).split(" · "))
+    .map(label => label.trim())
+    .filter(label => GOAL_LINK_SLUGS[label])
+    .map(label => ({ label, to: treatmentPath(GOAL_LINK_SLUGS[label]!) }));
+}
 const stepOpen = ref(0);
 
 // ---- 会员区块：读 Membership 页面内容；取不到就不显示 ----
@@ -294,6 +333,11 @@ const STAR_EXTRA: Record<string, { name: string; effect: string }> = {
   "under-eye-brightening": { name: "PRF / PRP", effect: "Brighter, healthier-looking under-eyes." },
   radiesse: { name: "RADIESSE®", effect: "Structure, and a boost to your own collagen." }
 };
+// CMS-TODO(home-stars-images): Most loved 里这两项换用的图片（写死，桌面和手机一样），不再用治疗卡片的图
+const STAR_IMAGES: Record<string, { src: string; focus: string }> = {
+  radiesse: { src: radiesseStar, focus: "38% 45%" },
+  "under-eye-brightening": { src: prfStar, focus: "45% 40%" }
+};
 interface StarCard {
   slug: string;
   name: string;
@@ -332,7 +376,14 @@ function buildCard(slug: string): StarCard | null {
 function notNull<T>(value: T | null): value is T {
   return value !== null;
 }
-const starCards = computed<StarCard[]>(() => STAR_SLUGS.map(buildCard).filter(notNull));
+const starCards = computed<StarCard[]>(() =>
+  STAR_SLUGS.map(buildCard)
+    .filter(notNull)
+    .map(card => {
+      const swap = STAR_IMAGES[card.slug];
+      return swap ? { ...card, image: swap.src, focus: swap.focus, alt: "" } : card;
+    })
+);
 const deviceCards = computed<StarCard[]>(() => DEVICE_SLUGS.map(buildCard).filter(notNull));
 const starsEl = ref<HTMLElement>();
 const trackEl = ref<HTMLElement>();

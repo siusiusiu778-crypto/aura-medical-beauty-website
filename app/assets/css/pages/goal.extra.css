@@ -1,0 +1,154 @@
+/* 目标页（Find your treatment 点进去的六个页面）的补充样式（goal.css 由脚本生成，不手改）。
+   这里只有手机版（760px 以下），桌面不变。
+   手机上改用全站统一的字体（Cormorant Garamond + Hanken Grotesk）和字号：
+   页面标题 40 / 卡片标题 22 / 眉题 10·600·0.22em / 正文 14 / 说明 12.5 / 按钮 10.5·600·0.2em；左右 24、区块上下 56 */
+
+@media (max-width: 760px) {
+  .pg-goal {
+    --serif: "Cormorant Garamond", "Cormorant", "Garamond", "Times New Roman", serif;
+    --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  }
+  .pg-goal main {
+    font-family: var(--sans);
+  }
+  .pg-goal main .wrap {
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+
+  /* ---- 页头：不要面包屑；眉题 · 标题 · 一句话 ---- */
+  .pg-goal .crumbs {
+    display: none;
+  }
+  .pg-goal .goalhd {
+    padding-block: 36px 22px;
+    gap: 12px;
+  }
+  .pg-goal .goalhd .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    color: var(--clay);
+  }
+  .pg-goal .goalhd h1 {
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  .pg-goal .goalhd h1 em {
+    color: var(--clay);
+  }
+  .pg-goal .goalhd p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink);
+  }
+
+  /* ---- 分组筛选：圆角胶囊，和治疗页「适合人群」的切换一样；滚动时贴在顶部品牌栏下面 ---- */
+  .pg-goal .chips2 {
+    top: 48px;
+    margin-inline: -24px;
+    border-bottom: 1px solid var(--line);
+  }
+  .pg-goal .chips2 .wrap {
+    gap: 8px;
+    padding-block: 12px;
+    scrollbar-width: none;
+  }
+  .pg-goal .chips2 .wrap::-webkit-scrollbar {
+    display: none;
+  }
+  .pg-goal .chips2 a {
+    padding: 10px 15px;
+    font: 600 10px/1 var(--sans);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--fg);
+  }
+  .pg-goal .chips2 a.on {
+    background: var(--cocoa);
+    border-color: var(--cocoa);
+    color: var(--cream);
+  }
+
+  /* ---- 治疗列表：左图右文，图片方形；标题衬线 22，简介 12.5 最多三行，标签改成上下排的小字，底部 Learn more ---- */
+  .pg-goal .row {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 16px;
+    padding: 22px 0;
+    align-items: start;
+  }
+  .pg-goal .row .ph {
+    aspect-ratio: 4 / 5;
+  }
+  .pg-goal .row h3 {
+    margin: 0 0 6px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 1.1;
+    letter-spacing: 0;
+  }
+  .pg-goal .row:hover h3 {
+    text-decoration: none;
+  }
+  .pg-goal .row .ex {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .pg-goal .row .tg {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .pg-goal .row .tg span {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--clay);
+  }
+  .pg-goal .row .lm {
+    margin-top: 12px;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+  }
+
+  /* ---- 结尾引导块：眉题 · 标题 34 · 正文 14 · 按钮 ---- */
+  .pg-goal .cta {
+    padding-block: 56px;
+  }
+  .pg-goal .cta .eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+  }
+  .pg-goal .cta h2 {
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.05;
+  }
+  .pg-goal .cta h2 em {
+    color: var(--clay-lt);
+  }
+  .pg-goal .cta p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .pg-goal .cta .btn {
+    padding: 16px 24px;
+    font-size: 10.5px;
+    letter-spacing: 0.2em;
+  }
+}
