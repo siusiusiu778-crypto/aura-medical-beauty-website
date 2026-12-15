@@ -205,7 +205,7 @@ function patchSite(data: Obj) {
   const contact = dig(data, "content.footer.contact");
   if (isObj(contact)) {
     fillContact(contact.phone, "(646) 593-1785", "tel:+16465931785");
-    fillContact(contact.email, "admin@aurainstitute.com", "mailto:admin@aurainstitute.com");
+    fillContact(contact.email, "info@aurainstitute.com", "mailto:info@aurainstitute.com");
   }
   // 营业时间：只在 CMS 里还是原来的三行时才替换
   const hours = dig(data, "content.footer.hours");
@@ -269,7 +269,7 @@ function patchMembership(data: Obj) {
   );
   // "Talk to us" 弹窗：电话、邮箱、营业时间（CMS 里还是原样时才替换）
   swapEn(data, "content.talkDialog.rows.0.html", "<a href=\"tel:+1212\">(212) [XXX-XXXX]</a>", '<a href="tel:+16465931785">(646) 593-1785</a>');
-  swapEn(data, "content.talkDialog.rows.1.html", "<a href=\"mailto:hello@aurainstitute.com\">hello@[aurainstitute].com</a>", '<a href="mailto:admin@aurainstitute.com">admin@aurainstitute.com</a>');
+  swapEn(data, "content.talkDialog.rows.1.html", "<a href=\"mailto:hello@aurainstitute.com\">hello@[aurainstitute].com</a>", '<a href="mailto:info@aurainstitute.com">info@aurainstitute.com</a>');
   swapEn(data, "content.talkDialog.rows.3.html", "Mon – Fri · 9 am – 8 pm<br>Sat · 10 am – 6 pm", "Tue, Fri, Sat · 11 am – 7 pm<br>Injection day: Tue only · 11 am – 7 pm");
   dropWhere(data, "content.hero.chips", item => item?.en === "Wellness Credits");
   swapEn(
