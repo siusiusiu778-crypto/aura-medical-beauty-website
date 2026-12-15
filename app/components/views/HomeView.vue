@@ -43,7 +43,7 @@
       </div>
     </section>
 
-    <!-- 2 · 最受欢迎 = 主推项目（三个：EMFACE、PRF/PRP、RADIESSE；多于四个时桌面端会固定住、随滚动横向移动）
+    <!-- 2 · 最受欢迎 = 主推项目（三个：Thermage FLX、PRF/PRP、RADIESSE；多于四个时桌面端会固定住、随滚动横向移动）
          CMS-TODO(home-stars): 主推项目的选择和顺序（STAR_SLUGS）写死；
          CMS 首页里已有的项目沿用 CMS 的名称、一句话和图片，CMS 里没有的两项（PRF/PRP、RADIESSE）名称和一句话写死、图片读治疗卡片 -->
     <section v-if="on('stars')" id="stars" ref="starsEl" class="stars" :class="{ few: starCards.length < 4 }" :aria-label="c('stars.title')">
@@ -327,7 +327,9 @@ const values = computed(() => list("about.values").map(i => c(`about.values.${i}
 
 // ---- 最受欢迎：桌面端固定住，随滚动横向移动（移植自原型） ----
 // ---- Most loved：主推项目，选择和顺序写死 ----
-const STAR_SLUGS = ["emface", "under-eye-brightening", "radiesse"];
+const STAR_SLUGS = ["thermage-flx", "under-eye-brightening", "radiesse"];
+// 热玛吉在主推器械里用的是 CMS 首页的图，Most loved 这里换用治疗卡片的图，两处不是同一张
+const STAR_TREATMENT_IMAGE = new Set(["thermage-flx"]);
 /** CMS 首页 Most loved 里没有的两项：名称和一句话（用现有治疗文案概括），图片读治疗卡片 */
 const STAR_EXTRA: Record<string, { name: string; effect: string }> = {
   "under-eye-brightening": { name: "PRF / PRP", effect: "Brighter, healthier-looking under-eyes." },
@@ -381,7 +383,10 @@ const starCards = computed<StarCard[]>(() =>
     .filter(notNull)
     .map(card => {
       const swap = STAR_IMAGES[card.slug];
-      return swap ? { ...card, image: swap.src, focus: swap.focus, alt: "" } : card;
+      if (swap) return { ...card, image: swap.src, focus: swap.focus, alt: "" };
+      const treatment = STAR_TREATMENT_IMAGE.has(card.slug) ? treatmentList.value?.find(t => t.slug === card.slug) : undefined;
+      if (treatment?.card?.url) return { ...card, image: treatment.card.url, focus: treatment.card.focus || undefined, alt: "" };
+      return card;
     })
 );
 const deviceCards = computed<StarCard[]>(() => DEVICE_SLUGS.map(buildCard).filter(notNull));
