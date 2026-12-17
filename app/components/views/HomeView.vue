@@ -17,11 +17,11 @@
          从器械或项目点进治疗页后，治疗页底部的 “Keep exploring” 按同样的顺序引导（Find your treatment → Membership → About → Experience）。
          This season 在桌面和手机都不显示（CMS 里的内容保留，见 home.extra.css）。 -->
 
-    <!-- 1 · 主推器械（桌面四列、手机 2×2）：AURA 检测仪、海菲秀、热玛吉、Emface。点卡片进对应治疗页。
+    <!-- 1 · 主推器械（桌面四列、手机 2×2）：海菲秀 MD Elite、热玛吉 FLX、EMFACE、BBL（Sciton JOULE X）。点卡片进对应治疗页。
          CMS-TODO(home-devices): 眉题 “Signature technology”、标题 “Our signature devices”、四台器械的选择和顺序（DEVICE_SLUGS）写死：
-         Gold Skin Analysis（AURA 检测仪）、HydraFacial®（海菲秀）、Thermage® FLX（热玛吉）、EMFACE®；
-         EMFACE、Thermage 沿用 CMS 首页 Most loved 里已有的名称和一句话；图片：Thermage 沿用 CMS，EMFACE 单独写死一张能看到治疗贴片的（app/assets/img/home/emface-device.jpg）；
-         另外两台（检测仪、海菲秀）读治疗卡片的名称、简介、图片 -->
+         HydraFacial®（海菲秀）、Thermage® FLX（热玛吉）、EMFACE®、BBL™ Photofacial；
+         四张器械实物图写死（DEVICE_OVERRIDES，app/assets/img/home/device-*.webp（已抠掉背景，透明底）），海菲秀和 BBL 的显示名称也写死（对应具体机型）；
+         其余名称和一句话沿用 CMS 首页 Most loved / 治疗卡片 -->
     <section v-if="deviceCards.length" id="devices" class="devs gut" aria-labelledby="devsT">
       <div class="devs-in">
         <div class="shead">
@@ -31,9 +31,7 @@
         <div class="devgrid">
           <NuxtLink v-for="(d, i) in deviceCards" :key="d.slug" class="dev rv" :style="{ '--d': `${(i * 0.1).toFixed(1)}s` }" :to="treatmentPath(d.slug)">
             <span class="ph">
-              <!-- EMFACE 在这里单独用一张图（和 Most loved 里的不同，能看到治疗贴片）：写死，CMS-TODO(home-devices-emface) -->
-              <img v-if="d.slug === 'emface'" src="~/assets/img/home/emface-device.jpg" alt="" loading="lazy" style="object-position: 50% 40%" />
-              <img v-else-if="d.image" :src="d.image" :alt="d.alt" loading="lazy" :style="{ objectPosition: d.focus }" />
+              <img v-if="d.image" :src="d.image" :alt="d.alt" loading="lazy" :style="{ objectPosition: d.focus }" />
             </span>
             <span class="no">{{ String(i + 1).padStart(2, "0") }}</span>
             <h3>{{ d.name }}</h3>
@@ -243,6 +241,10 @@ import "~/assets/css/pages/home.extra.css";
 import type { PageContent, TreatmentSummary } from "~~/shared/types/api";
 import radiesseStar from "~/assets/img/home/radiesse-star.webp";
 import prfStar from "~/assets/img/home/prf-star.jpg";
+import deviceHydrafacial from "~/assets/img/home/device-hydrafacial.webp";
+import deviceThermage from "~/assets/img/home/device-thermage.webp";
+import deviceEmface from "~/assets/img/home/device-emface.webp";
+import deviceBblJoule from "~/assets/img/home/device-bbl-joule.webp";
 
 const props = defineProps<{ ctx: Awaited<ReturnType<typeof usePageContent>> }>();
 const { c, ch, img, alt, focus, raw, list, on } = props.ctx;
@@ -255,7 +257,15 @@ const deps = useContentDeps();
 const { data: treatmentList } = await useAsyncData("treatment-list", () => api<TreatmentSummary[]>("/treatments").catch(() => []));
 // ---- 主推器械：按顺序取这四个，取不到的就跳过（四个都取不到就不显示这一块）----
 // AURA 检测仪 = Gold Skin Analysis，海菲秀 = HydraFacial®，热玛吉 = Thermage® FLX
-const DEVICE_SLUGS = ["gold-skin-analysis", "hydrafacial", "thermage-flx", "emface"];
+const DEVICE_SLUGS = ["hydrafacial", "thermage-flx", "emface", "bbl-photofacial"];
+// CMS-TODO(home-devices-images): 四台器械的实物图和机型名称（写死，桌面和手机一样）
+const DEVICE_OVERRIDES: Record<string, { name?: string; src: string; focus?: string }> = {
+  hydrafacial: { name: "HydraFacial MD® Elite", src: deviceHydrafacial, focus: "50% 45%" },
+  "thermage-flx": { src: deviceThermage, focus: "50% 50%" },
+  emface: { src: deviceEmface, focus: "50% 45%" },
+  // 原图是竖图，已补白成正方形，整台机器完整显示
+  "bbl-photofacial": { name: "BBL™ · Sciton JOULE® X", src: deviceBblJoule, focus: "50% 50%" }
+};
 // 手机版：Find your treatment 当前展开的目标、到店流程当前展开的步骤（-1 表示都收起），默认展开第一个
 const goalOpen = ref(0);
 
@@ -384,7 +394,14 @@ const starCards = computed<StarCard[]>(() =>
       return swap ? { ...card, image: swap.src, focus: swap.focus, alt: "" } : card;
     })
 );
-const deviceCards = computed<StarCard[]>(() => DEVICE_SLUGS.map(buildCard).filter(notNull));
+const deviceCards = computed<StarCard[]>(() =>
+  DEVICE_SLUGS.map(buildCard)
+    .filter(notNull)
+    .map(card => {
+      const o = DEVICE_OVERRIDES[card.slug];
+      return o ? { ...card, name: o.name ?? card.name, image: o.src, focus: o.focus, alt: o.name ?? card.name } : card;
+    })
+);
 const starsEl = ref<HTMLElement>();
 const trackEl = ref<HTMLElement>();
 const fillEl = ref<HTMLElement>();

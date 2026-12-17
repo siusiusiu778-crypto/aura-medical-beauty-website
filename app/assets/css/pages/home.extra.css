@@ -125,7 +125,7 @@
     letter-spacing: 0.2em;
   }
 
-  /* ---- Most loved：方图（88px）+ 名称 + 一句话 + 箭头的列表 ---- */
+  /* ---- Most loved（手机）：大图在上，名称 + 箭头、一句话在下的竖卡片，一张一张往下排 ---- */
   .pg-home .stars {
     margin-block: 0;
     background: var(--surface);
@@ -137,50 +137,54 @@
     justify-items: start;
     text-align: left;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
   .pg-home .stars .track {
-    display: block;
-    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    width: 100%;
+    gap: 36px;
   }
   .pg-home .star {
     display: grid;
-    grid-template-columns: 88px minmax(0, 1fr) 14px;
-    column-gap: 16px;
-    row-gap: 2px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr) 20px;
+    column-gap: 12px;
+    row-gap: 6px;
+    align-items: start;
     justify-items: start;
+    width: 100%;
+    min-width: 0;
     text-align: left;
-    padding: 10px 0;
-    border-bottom: 1px solid var(--line);
   }
   .pg-home .star .ph {
-    grid-row: 1 / 3;
-    width: 88px;
-    margin: 0;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0 0 6px;
+    aspect-ratio: 4 / 5;
   }
   .pg-home .star .no {
     display: none;
   }
   .pg-home .star h3 {
-    grid-column: 2;
-    align-self: end;
-    font-size: 19px;
-    line-height: 1.15;
+    grid-column: 1;
+    font-size: 26px;
+    line-height: 1.1;
     white-space: normal;
   }
   .pg-home .star .effect {
-    grid-column: 2;
-    align-self: start;
-    font-size: 12.5px;
+    grid-column: 1;
+    font-size: 14px;
     line-height: 1.5;
   }
   .pg-home .star::after {
     content: "→";
-    grid-column: 3;
-    grid-row: 1 / 3;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    justify-self: end;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 20px;
   }
 
   /* ---- This season：放在 Most loved 后面（限时活动接在招牌项目之后），图片压扁一些 ---- */
@@ -389,17 +393,17 @@
     padding: 56px 24px;
     background: var(--bg);
   }
+  /* 手机：上图下文，图片竖长（4:5），整张卡更高 */
   .pg-home .mpcard {
     display: grid;
-    grid-template-columns: 42% minmax(0, 1fr);
-    gap: 20px;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
     margin-bottom: 24px;
   }
   .pg-home .mpimg {
     display: block;
     position: relative;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
     background: var(--surface);
   }
@@ -412,7 +416,7 @@
   }
   .pg-home .mpcopy {
     display: grid;
-    gap: 10px;
+    gap: 12px;
   }
   .pg-home .mpcopy h2 a {
     color: inherit;
@@ -436,13 +440,13 @@
   }
   .pg-home .mpprice {
     margin: 0;
-    font-size: 12.5px;
+    font-size: 16px;
     color: var(--muted);
   }
   .pg-home .mpprice b {
     font-family: var(--serif);
     font-weight: 400;
-    font-size: 26px;
+    font-size: 40px;
     color: var(--fg);
   }
 
