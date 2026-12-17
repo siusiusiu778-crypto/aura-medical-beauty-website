@@ -348,7 +348,7 @@
     object-fit: cover;
   }
   /* 展开后的项目：圆角按钮，带箭头，一看就能点；点进对应的治疗页 */
-  .pg-home .mglinks {
+  .pg-home #results .mglinks {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
@@ -356,7 +356,7 @@
     margin: 14px 0 18px;
     padding: 0;
   }
-  .pg-home .mglinks a {
+  .pg-home #results .mglinks a {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -370,21 +370,21 @@
     text-decoration: none;
     transition: background 0.25s, color 0.25s, border-color 0.25s;
   }
-  .pg-home .mglinks a span {
+  .pg-home #results .mglinks a span {
     font-size: 13px;
     color: var(--clay);
     transition: color 0.25s;
   }
-  .pg-home .mglinks a:hover,
-  .pg-home .mglinks a:focus-visible,
-  .pg-home .mglinks a:active {
+  .pg-home #results .mglinks a:hover,
+  .pg-home #results .mglinks a:focus-visible,
+  .pg-home #results .mglinks a:active {
     background: var(--cocoa);
     border-color: var(--cocoa);
     color: var(--cream, #fbf4ef);
   }
-  .pg-home .mglinks a:hover span,
-  .pg-home .mglinks a:focus-visible span,
-  .pg-home .mglinks a:active span {
+  .pg-home #results .mglinks a:hover span,
+  .pg-home #results .mglinks a:focus-visible span,
+  .pg-home #results .mglinks a:active span {
     color: inherit;
   }
 
