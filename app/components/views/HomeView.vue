@@ -28,7 +28,7 @@
           <p class="label rv">Signature technology</p>
           <h2 id="devsT" class="rv" style="--d: 0.08s">Our signature <em>devices</em></h2>
         </div>
-        <div class="devgrid">
+        <div ref="devGridEl" class="devgrid">
           <NuxtLink v-for="(d, i) in deviceCards" :key="d.slug" class="dev rv" :style="{ '--d': `${(i * 0.1).toFixed(1)}s` }" :to="treatmentPath(d.slug)">
             <span class="ph">
               <img v-if="d.image" :src="d.image" :alt="d.alt" loading="lazy" :style="{ objectPosition: d.focus }" />
@@ -37,6 +37,10 @@
             <h3>{{ d.name }}</h3>
             <p class="effect">{{ d.effect }}</p>
           </NuxtLink>
+        </div>
+        <!-- 手机左右滑动时的分页小圆点（桌面隐藏） -->
+        <div class="devdots" aria-hidden="true">
+          <i v-for="(d, i) in deviceCards" :key="d.slug" :class="{ on: i === devIndex }" />
         </div>
       </div>
     </section>
@@ -402,6 +406,21 @@ const deviceCards = computed<StarCard[]>(() =>
       return o ? { ...card, name: o.name ?? card.name, image: o.src, focus: o.focus, alt: o.name ?? card.name } : card;
     })
 );
+// 手机端主推器械左右滑动：按滚动位置算当前是第几张，给分页圆点用
+const devGridEl = ref<HTMLElement>();
+const devIndex = ref(0);
+function setupDevSwipe() {
+  const el = devGridEl.value;
+  if (!el) return () => {};
+  const onScroll = () => {
+    const first = el.children[0] as HTMLElement | undefined;
+    if (!first) return;
+    const step = first.offsetWidth + parseFloat(getComputedStyle(el).columnGap || "0");
+    devIndex.value = Math.min(deviceCards.value.length - 1, Math.max(0, Math.round(el.scrollLeft / step)));
+  };
+  el.addEventListener("scroll", onScroll, { passive: true });
+  return () => el.removeEventListener("scroll", onScroll);
+}
 const starsEl = ref<HTMLElement>();
 const trackEl = ref<HTMLElement>();
 const fillEl = ref<HTMLElement>();
@@ -510,7 +529,7 @@ function setupSteps() {
 }
 
 onMounted(() => {
-  const cleanups = [setupStars(), setupSteps()];
+  const cleanups = [setupStars(), setupSteps(), setupDevSwipe()];
   onBeforeUnmount(() => cleanups.forEach(fn => fn()));
 });
 useReveal({ threshold: 0.15, rootMargin: "0px 0px -6% 0px" });
