@@ -595,6 +595,9 @@
 .pg-home .dev:hover .ph img {
   transform: scale(1.05);
 }
+.pg-home .devdots {
+  display: none;
+}
 .pg-home .dev .no {
   margin-bottom: 2px;
   font-size: 10.5px;
@@ -638,18 +641,53 @@
   .pg-home .devs .shead {
     margin-bottom: 20px;
   }
+  /* 手机：一排大卡片，左右手动滑动，滑到哪张停在哪张，右边露出下一张的边 */
   .pg-home .devgrid {
-    column-gap: 16px;
-    row-gap: 28px;
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    margin-inline: -24px;
+    padding-inline: 24px;
+    scroll-padding-inline: 24px;
+  }
+  .pg-home .devgrid::-webkit-scrollbar {
+    display: none;
+  }
+  .pg-home .dev {
+    flex: 0 0 76%;
+    scroll-snap-align: start;
+    justify-items: start;
+    text-align: left;
   }
   .pg-home .dev .ph {
-    margin-bottom: 10px;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 14px;
   }
   .pg-home .dev h3 {
-    font-size: 19px;
+    font-size: 24px;
   }
   .pg-home .dev .effect {
-    font-size: 12.5px;
+    font-size: 14px;
+  }
+  .pg-home .devdots {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 20px;
+  }
+  .pg-home .devdots i {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--line);
+    transition: width 0.3s, background 0.3s;
+  }
+  .pg-home .devdots i.on {
+    width: 18px;
+    background: var(--ink);
   }
 }
 

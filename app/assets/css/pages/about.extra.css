@@ -223,10 +223,39 @@
   .pg-about .hbar p {
     display: none;
   }
+  /* 手机首屏：整张照片铺满，压一层深色遮罩，标题和按钮在正中 */
+  .pg-about .ahero {
+    display: flex;
+    align-items: center;
+    min-height: 560px;
+    padding-block: 96px 64px;
+  }
+  .pg-about .ahero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: rgba(42, 34, 32, 0.38);
+    pointer-events: none;
+  }
+  .pg-about .ahero .wrap {
+    width: 100%;
+    justify-items: center;
+    text-align: center;
+    gap: 28px;
+  }
+  .pg-about .hbar {
+    justify-content: center;
+  }
   .pg-about .ahero h1 {
     margin-top: 0;
     font-weight: 600;
     font-size: 50px;
+  }
+  .pg-about .hbar .btn {
+    min-width: 220px;
+    justify-content: center;
+    text-align: center;
   }
 
   /* ---- Who we are：标题 34、正文 14 ---- */
@@ -466,4 +495,10 @@
   .pg-about .closing .cgrid p {
     display: none;
   }
+}
+
+/* 首屏标题：整句统一成同一种写法，只有 The 的 T 大写；always yours. 用斜体，不再全大写 */
+.pg-about .ahero h1 em {
+  font-style: italic;
+  text-transform: none;
 }
