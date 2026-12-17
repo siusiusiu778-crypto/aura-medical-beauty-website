@@ -502,3 +502,23 @@
   font-style: italic;
   text-transform: none;
 }
+
+/* About 的 “Explore Facial Balancing →”：原来只是带下划线的文字链接，不够显眼；改成和页面主按钮一样的实心深色按钮 */
+.pg-about .aes .t1 .tlink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  justify-self: start;
+  width: fit-content;
+  margin-top: 18px;
+  padding: 16px 30px;
+  border: 1px solid var(--cocoa);
+  background: var(--cocoa);
+  color: var(--cream);
+  transition: background 0.4s, color 0.4s;
+}
+.pg-about .aes .t1 .tlink:hover {
+  background: transparent;
+  color: var(--cocoa);
+}
