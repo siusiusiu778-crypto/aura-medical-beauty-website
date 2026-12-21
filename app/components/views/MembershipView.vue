@@ -69,6 +69,49 @@
       </div>
     </section>
 
+    <!-- CMS-TODO(membership-tiers): 会员档位区块（Prime + Silver / Gold / Diamond / Black 共五档），内容来自运营给的会员表格。
+         Prime 卡的价格、说明、权益取自上面 hero（已接 CMS），不是写死的；"Non-refundable"、区块标题和简介是写死的。
+         Silver / Gold / Diamond / Black 四档的充值额、赠送额和权益写死在下面 script 的 TIERS 里。
+         迁进 CMS 时建议做成 tiers.items 列表（name、topUp、bonus、perks[]），区块标题和简介也各一个字段。 -->
+    <section id="tiers" class="tsec tiers" aria-labelledby="tiersT">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow rv">Memberships</p>
+          <h2 id="tiersT" class="rv" style="--d: 0.08s">Five ways to <em>belong</em></h2>
+          <p class="rv" style="--d: 0.16s">AURA Prime is a monthly membership. Silver, Gold, Diamond and Black are prepaid: top up once, receive bonus credit, and unlock more at every level.</p>
+        </div>
+        <div class="tgrid">
+          <article class="tprime rv">
+            <div class="tp-l">
+              <p class="tlabel">Monthly</p>
+              <h3 class="tname"><span>AURA</span> <em>Prime</em></h3>
+              <p class="tprice"><b>{{ c("hero.price.amount") }}</b><span>{{ c("hero.price.unit") }}</span></p>
+              <p class="tnote">{{ c("hero.price.note") }} · Non-refundable</p>
+            </div>
+            <div class="tp-r">
+              <ul class="tperks">
+                <li v-for="i in list('hero.chips')" :key="i">{{ c(`hero.chips.${i}`) }}</li>
+              </ul>
+              <div class="tact">
+                <a class="btn" href="#book" role="button" @click.prevent="book.open({ preset: raw<string>('hero.join.bookPreset') })">{{ c("hero.join.label") }}</a>
+                <a class="tmore" href="#how">See what’s included →</a>
+              </div>
+            </div>
+          </article>
+          <article v-for="(t, i) in TIERS" :key="t.key" class="tcard rv" :class="`is-${t.key}`" :style="{ '--d': `${(i * 0.08).toFixed(2)}s` }">
+            <p class="tlabel">Prepaid</p>
+            <h3 class="tname"><span>AURA</span> <em>{{ t.name }}</em></h3>
+            <p class="tprice"><b>{{ t.topUp }}</b><span>top-up</span></p>
+            <p class="tbonus">+ {{ t.bonus }} bonus credit</p>
+            <ul class="tperks">
+              <li v-for="perk in t.perks" :key="perk">{{ perk }}</li>
+            </ul>
+            <a class="tmore" href="#faq" aria-haspopup="dialog" aria-controls="talk" @click.prevent="openTalk">Ask about AURA {{ t.name }} →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section v-if="on('faq')" id="faq" class="tsec">
       <div class="wrap faqrev">
         <div class="faqside">
@@ -140,6 +183,53 @@ const talk = ref<HTMLDialogElement>();
 const frameEl = ref<HTMLElement>();
 const titleEl = ref<HTMLElement>();
 const faqEl = ref<HTMLElement>();
+
+// CMS-TODO(membership-tiers): 四档充值会员，内容来自运营的会员表格；四档的展示方式完全一致，页面上不带"暂定"之类的标记。
+// 折扣按表格换算：9 折 = 10% off，8.5 折 = 15% off，8 折 = 20% off，7.5 折 = 25% off。
+const SKIN_PLAN = "Unlimited skin analysis and an annual skincare plan";
+const SHARE_CREDIT = "Share your account credit with 1 friend";
+const EVENTS = "Priority sign-up for member events and private events";
+const COLLAGEN = "One collagen-stimulating treatment (valued at $800)";
+const BIRTHDAY_GIFT = "Birthday month: a gift from Hermès";
+const TIERS = [
+  { key: "silver", name: "Silver", topUp: "$3,000", bonus: "$300", perks: [SKIN_PLAN, "10% off products"] },
+  {
+    key: "gold",
+    name: "Gold",
+    topUp: "$5,000",
+    bonus: "$800",
+    perks: [SKIN_PLAN, "15% off products", SHARE_CREDIT, EVENTS, "Birthday month: a HydraFacial® gift set"]
+  },
+  {
+    key: "diamond",
+    name: "Diamond",
+    topUp: "$10,000",
+    bonus: "$2,000",
+    perks: [SKIN_PLAN, "20% off products", SHARE_CREDIT, EVENTS, COLLAGEN, BIRTHDAY_GIFT]
+  },
+  {
+    key: "black",
+    name: "Black",
+    topUp: "$30,000",
+    bonus: "$8,000",
+    perks: [
+      SKIN_PLAN,
+      "25% off products",
+      SHARE_CREDIT,
+      EVENTS,
+      COLLAGEN,
+      BIRTHDAY_GIFT,
+      "One syringe of hyaluronic acid filler, any brand (valued at $850)",
+      "Rockefeller membership card (valued at $2,000)"
+    ]
+  }
+];
+
+// 充值档位的咨询入口：打开 "Talk to us" 弹窗（没有弹窗内容时退回到预约咨询），不在页面里做付款
+function openTalk() {
+  if (talk.value) talk.value.showModal();
+  else book.open({ preset: "consultation" });
+}
 
 const onBackdrop = (event: MouseEvent) => {
   if (event.target === talk.value) talk.value?.close();

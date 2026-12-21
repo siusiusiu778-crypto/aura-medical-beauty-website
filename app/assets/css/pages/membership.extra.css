@@ -267,3 +267,242 @@
     padding-top: 0;
   }
 }
+
+/* ======================================================================
+   会员档位 #tiers：Prime 一张横卡 + Silver / Gold / Diamond / Black 四张充值卡
+   桌面 4 列（≤1100px 变 2×2，≤760px 单列）；Black 用深色卡片
+   ====================================================================== */
+.pg-membership #how,
+.pg-membership #tiers {
+  scroll-margin-top: 72px;
+}
+/* 上面是米色的 included、下面是同样浅底的 FAQ，用一条细线把档位区块和 FAQ 隔开 */
+.pg-membership .tiers {
+  border-bottom: 1px solid var(--line);
+}
+.pg-membership .tiers .head {
+  max-width: 640px;
+}
+.pg-membership .tgrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  align-items: stretch;
+}
+.pg-membership .tprime {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding: clamp(28px, 3.4vw, 48px);
+  background: #fff;
+}
+.pg-membership .tcard {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(24px, 2.2vw, 34px);
+  background: #fff;
+}
+.pg-membership .tlabel {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clay);
+}
+.pg-membership .tname {
+  margin: 10px 0 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 2.6vw, 38px);
+  line-height: 1.05;
+  color: var(--fg);
+}
+.pg-membership .tprime .tname {
+  font-size: clamp(40px, 4vw, 56px);
+}
+.pg-membership .tname em {
+  font-style: italic;
+  color: var(--clay);
+}
+.pg-membership .tprice {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 18px 0 0;
+}
+/* 价格数字和 Prime 页一样用等高数字 */
+.pg-membership .tprice b {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(38px, 3.4vw, 50px);
+  line-height: 1;
+  color: var(--fg);
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+.pg-membership .tprime .tprice b {
+  font-size: clamp(44px, 4.4vw, 60px);
+}
+.pg-membership .tprice span {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.pg-membership .tbonus {
+  margin: 8px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--clay);
+}
+.pg-membership .tnote {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.pg-membership .tperks {
+  display: grid;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pg-membership .tprime .tperks {
+  margin-top: 0;
+}
+/* 四张卡高度一致、按钮贴底；列表项靠上排，别被撑开 */
+.pg-membership .tcard .tperks {
+  flex: 1;
+  align-content: start;
+}
+.pg-membership .tperks li {
+  display: flex;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.pg-membership .tperks li::before {
+  content: "✓";
+  flex: none;
+  color: var(--clay);
+}
+.pg-membership .tact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 22px;
+}
+.pg-membership .tmore {
+  align-self: flex-start;
+  margin-top: 22px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid currentColor;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  line-height: 1.4;
+  color: var(--fg);
+  transition: color 0.4s;
+}
+.pg-membership .tact .tmore {
+  margin-top: 0;
+}
+.pg-membership .tmore:hover {
+  color: var(--clay);
+}
+/* Black：深色卡片 */
+.pg-membership .tcard.is-black {
+  background: var(--cocoa);
+}
+.pg-membership .tcard.is-black .tname,
+.pg-membership .tcard.is-black .tprice b,
+.pg-membership .tcard.is-black .tmore {
+  color: var(--cream);
+}
+.pg-membership .tcard.is-black .tname em,
+.pg-membership .tcard.is-black .tbonus {
+  color: var(--clay-lt, #d9b3a2);
+}
+.pg-membership .tcard.is-black .tprice span,
+.pg-membership .tcard.is-black .tperks li {
+  color: rgba(251, 244, 239, 0.82);
+}
+.pg-membership .tcard.is-black .tperks li {
+  border-top-color: rgba(251, 244, 239, 0.16);
+}
+.pg-membership .tcard.is-black .tperks li::before {
+  color: var(--clay-lt, #d9b3a2);
+}
+.pg-membership .tcard.is-black .tmore:hover {
+  color: var(--clay-lt, #d9b3a2);
+}
+
+/* 4 列并排时卡片只有 ~250–270px 宽：名字和价格缩小一点，保证 "AURA Diamond" 和 "$30,000 top-up" 不换行、四张卡的价格对齐 */
+@media (min-width: 1101px) {
+  .pg-membership .tcard .tname {
+    font-size: clamp(26px, 2.1vw, 32px);
+    white-space: nowrap;
+  }
+  .pg-membership .tcard .tprice b {
+    font-size: clamp(32px, 2.8vw, 42px);
+  }
+}
+.pg-membership .tprice span {
+  white-space: nowrap;
+}
+@media (max-width: 1100px) {
+  .pg-membership .tgrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 860px) {
+  .pg-membership .tprime {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .pg-membership .tgrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pg-membership .tprime,
+  .pg-membership .tcard {
+    padding: 24px;
+  }
+  .pg-membership .tlabel {
+    font-size: 10px;
+    letter-spacing: 0.22em;
+  }
+  .pg-membership .tname,
+  .pg-membership .tprime .tname {
+    font-size: 34px;
+  }
+  .pg-membership .tprice b,
+  .pg-membership .tprime .tprice b {
+    font-size: 44px;
+  }
+  .pg-membership .tnote {
+    font-size: 12.5px;
+  }
+  .pg-membership .tprime .tact {
+    display: grid;
+    gap: 16px;
+  }
+  .pg-membership .tprime .tact .btn {
+    width: 100%;
+  }
+  .pg-membership .tprime .tact .tmore {
+    justify-self: center;
+  }
+  .pg-membership .tcard .tmore {
+    margin-top: 20px;
+  }
+}
