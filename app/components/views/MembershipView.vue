@@ -184,7 +184,7 @@ const frameEl = ref<HTMLElement>();
 const titleEl = ref<HTMLElement>();
 const faqEl = ref<HTMLElement>();
 
-// CMS-TODO(membership-tiers): 四档充值会员，内容来自运营的会员表格（Silver 在表格里标注"暂定"）。
+// CMS-TODO(membership-tiers): 四档充值会员，内容来自运营的会员表格；四档的展示方式完全一致，页面上不带"暂定"之类的标记。
 // 折扣按表格换算：9 折 = 10% off，8.5 折 = 15% off，8 折 = 20% off，7.5 折 = 25% off。
 const SKIN_PLAN = "Unlimited skin analysis and an annual skincare plan";
 const SHARE_CREDIT = "Share your account credit with 1 friend";
