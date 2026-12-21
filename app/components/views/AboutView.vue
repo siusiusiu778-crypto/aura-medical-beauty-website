@@ -125,9 +125,6 @@
       </div>
     </section>
 
-    <!-- 扫码联系（WeChat / WhatsApp）：放在页尾预约横幅之前，页面仍以预约按钮收尾；首页共用同一个组件 -->
-    <ChatQr />
-
     <section v-if="on('closing')" id="book" class="closing">
       <img :src="img('closing.image')" alt="" aria-hidden="true" :style="{ objectPosition: focus('closing.image') }" />
       <div class="wrap cgrid">

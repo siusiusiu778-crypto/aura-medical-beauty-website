@@ -232,3 +232,50 @@
     border-bottom: 1px solid var(--nb-line);
   }
 }
+
+/* 页脚「扫码联系」：和上面一排栏目用同一套列宽，标题说明在第一列，两个二维码从第二列开始。
+   二维码图自带白边（扫码需要），所以放在深色底上也能扫 */
+.aura .foot .chat {
+  margin-top: clamp(36px, 4vw, 56px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 24px 32px;
+  align-items: start;
+}
+.aura .foot .chat-tx p {
+  max-width: 24em;
+}
+.aura .foot .chat-qr {
+  grid-column: 2 / -1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 24px;
+}
+.aura .foot .chat-qr li {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.aura .foot .chat-qr img {
+  display: block;
+  width: 144px;
+  height: 144px;
+  background: #fff;
+  border-radius: 4px;
+}
+@media (max-width: 900px) {
+  .aura .foot .chat {
+    grid-template-columns: 1fr;
+  }
+  .aura .foot .chat-qr {
+    grid-column: auto;
+  }
+}

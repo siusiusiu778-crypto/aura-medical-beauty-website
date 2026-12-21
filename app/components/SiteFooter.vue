@@ -29,6 +29,23 @@
           </p>
         </div>
       </div>
+      <!-- CMS-TODO(footer-chat-qr): 页脚「扫码联系」（标题、说明、WeChat 和 WhatsApp 两个二维码图片及图注），目前写死；全站页脚都会显示 -->
+      <div class="chat">
+        <div class="chat-tx">
+          <h4>Stay in touch</h4>
+          <p>Scan a code to message our team on WeChat or WhatsApp.</p>
+        </div>
+        <ul class="chat-qr">
+          <li>
+            <img src="~/assets/img/contact/wechat-qr.jpg" alt="WeChat QR code for AURA Institute" width="480" height="480" loading="lazy" />
+            <span>WeChat</span>
+          </li>
+          <li>
+            <img src="~/assets/img/contact/whatsapp-qr.jpg" alt="WhatsApp QR code for AURA Institute" width="415" height="415" loading="lazy" />
+            <span>WhatsApp</span>
+          </li>
+        </ul>
+      </div>
       <div class="legal">
         <span>{{ c("footer.legal.text") }}</span>
         <nav>
