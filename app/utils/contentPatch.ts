@@ -13,6 +13,7 @@
  *   7. 营业时间：周二、五、六 11am–7pm，注射日只有周二 11am–7pm（页脚和 Membership 的 Talk to us 弹窗）
  *   8. Membership 的 Talk to us 弹窗里的电话、邮箱（同页脚）
  *   9. Gold Skin Analysis 详情页：产品介绍里点明检测用的是 AURA 检测仪（AURA Skin Analyzer）及它读取的六项
+ *  10. 导航 Membership 下拉里的 "AURA Prime" 改成 "All Memberships"（这个页面现在是 Prime + 四档预充值的总览）
  * 对应的 CMS 修改清单见仓库外的《AURA网站CMS修改清单》。
  *
  * 约定（让它将来不碍事）：
@@ -215,6 +216,8 @@ function patchSite(data: Obj) {
       { en: "Injection day: Tuesday only · 11 am – 7 pm", zh: "" }
     ];
   }
+  // 导航 Membership 下拉：落地页现在是五档会员总览，入口不能只叫 AURA Prime
+  swapEn(data, "content.nav.dropdowns.membership.0.label", "AURA Prime", "All Memberships");
   const menu = dig(data, "content.booking.menu");
   if (Array.isArray(menu)) {
     for (const entry of menu) {
