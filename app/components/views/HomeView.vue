@@ -235,6 +235,9 @@
         </div>
       </div>
     </section>
+
+    <!-- 7 · 扫码联系（WeChat / WhatsApp），首页最底部；About 页共用同一个组件 -->
+    <ChatQr />
   </main>
 </template>
 
